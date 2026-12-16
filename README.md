@@ -1,5 +1,7 @@
 # Rijreflex
 
+**[Open Rijreflex en begin met de proefles](https://zakaria-ca.github.io/rijreflex/)**
+
 Gratis zelfstudie voor de Nederlandse autotheorie B. Je oefent met acht korte lessen, 32 vragen, een gemengde oefentoets, persoonlijke herhaling en acht nieuwe situaties in de weekcheck.
 
 ## Beginnen
@@ -10,7 +12,7 @@ De oefensite bewaart je antwoorden in de browser. Als je lokale gegevens wist of
 
 ## Zonder internet
 
-Download de map met **Code → Download ZIP** en pak het zipbestand uit. Open **docs/index.html** op je computer in een browser die lokale HTML ondersteunt. De lessen, foto's, tekeningen en lettertypen zitten allemaal in dat ene bestand. Een lokale kopie heeft eigen browseropslag.
+[Download de offline oefensite](https://github.com/zakaria-ca/rijreflex/archive/refs/heads/gh-pages.zip) en pak het zipbestand uit. Open **index.html** in een browser die lokale HTML ondersteunt. De lessen, foto's, tekeningen en lettertypen zitten allemaal in dat ene bestand. Een lokale kopie heeft eigen browseropslag.
 
 ## Over de cursus
 
