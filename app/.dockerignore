@@ -1,0 +1,14 @@
+node_modules
+dist
+data
+.env*
+*.sqlite*
+*.csv
+*.jsonl
+.git
+.openai
+.dev.vars*
+.wrangler
+.build
+dist-pages
+dist-worker

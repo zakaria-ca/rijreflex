@@ -1,0 +1,69 @@
+import { renderToStaticMarkup } from 'react-dom/server'
+import assert from 'node:assert/strict'
+import { Home, Header, Footer } from '../src/Home'
+import { School } from '../src/School'
+import { AccountPage, Policy } from '../src/SitesForms'
+import { Account as LocalAccount } from '../src/Forms'
+import { initial } from '../src/practice.js'
+import { pages, hosted } from '../src/edition.js'
+
+const render = renderToStaticMarkup
+const base = { progress: initial, profile: { viewer: null }, today: 5000 }
+const start = render(
+  <>
+    <Header route="home" />
+    <Home {...base} />
+    <Footer />
+  </>,
+)
+assert.match(start, /Start gratis proefles/)
+assert.equal((start.match(/<img /g) || []).length, 3)
+assert.doesNotMatch(start, /class="(rays|smiley|trail|spark|learner)"/)
+for (const route of [
+  'lessen',
+  'mijn',
+  'oefentoets',
+  'herhalen',
+  'weekcheck',
+  ...Array.from({ length: 8 }, (_, i) => 'les/' + (i + 1)),
+]) {
+  const screen = render(<School {...base} route={route} />)
+  assert.match(screen, /<h1/)
+  assert.doesNotMatch(screen, /Pagina niet gevonden|undefined/)
+  if (route === 'mijn') {
+    assert.match(screen, /Je oefent als gast/)
+    if (hosted || pages) assert.match(screen, /Kopie openen/)
+    if (hosted) assert.match(screen, /Inloggen/)
+  }
+}
+if (hosted) {
+  const sign = render(<AccountPage {...base} route="inloggen" />)
+  assert.match(sign, /href="\/signin-with-chatgpt\?return_to=%2F%3Fverder%3Dmijn" target="_top"/)
+  assert.doesNotMatch(sign, /type="password"/)
+  const profile = {
+    viewer: { actor: 'fictief', email: 'leerling@example.org' },
+    localGuest: { ...initial, started: 900 },
+    saving: 'Opgeslagen',
+  }
+  const account = render(<School {...base} profile={profile} route="mijn" />)
+  assert.match(account, /Mijn gastresultaten overnemen/)
+  assert.match(account, /\/signout-with-chatgpt\?return_to=%2F/)
+  assert.match(account, /Mijn gegevens verwijderen/)
+  assert.match(account, /leerling@example.org/)
+  for (const route of ['contact', 'wachtlijst']) {
+    const form = render(<AccountPage {...base} profile={profile} route={route} />)
+    assert.match(form, /name="consent"/)
+    assert.match(form, /leerling@example.org/)
+    assert.doesNotMatch(form, /type="password"/)
+    assert.match(render(<AccountPage {...base} route={route} />), /Inloggen met ChatGPT/)
+  }
+  assert.match(render(<Policy route="privacy" />), /Privacy/)
+  assert.match(render(<Policy route="voorwaarden" />), /Gebruiksvoorwaarden/)
+} else if (!pages) {
+  assert.match(render(<LocalAccount {...base} route="registreren" />), /Maak je account/)
+}
+console.log(
+  'Schermcontrole geslaagd voor ' +
+    (pages ? 'GitHub Pages' : hosted ? 'de leeromgeving' : 'de lokale app') +
+    '.',
+)

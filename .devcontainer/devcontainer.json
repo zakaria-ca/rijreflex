@@ -1,0 +1,15 @@
+{
+  "name": "Rijreflex",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Rijreflex",
+      "onAutoForward": "openBrowser",
+      "protocol": "http"
+    }
+  },
+  "postCreateCommand": "cd app && npm ci --no-fund --no-audit && npm run build",
+  "postStartCommand": "node .devcontainer/start.mjs",
+  "waitFor": "postCreateCommand"
+}

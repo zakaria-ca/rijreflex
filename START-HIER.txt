@@ -1,0 +1,30 @@
+RIJREFLEX | ZELF OEFENEN
+
+Open https://zakaria-ca.github.io/rijreflex/
+Klik op Start gratis proefles. Je kunt later in dezelfde browser verder.
+Je hoeft niets te installeren. De oefeningen staan al online.
+Via Mijn voortgang kun je een kopie bewaren en op een ander apparaat
+openen. Houd dat voortgangsbestand privé.
+
+RIJREFLEX | INLOGGEN UITPROBEREN OP JE EIGEN COMPUTER
+
+1. Pak de hele zip uit. Bewaar de map op een plek die alleen jij gebruikt.
+2. Heb je nog geen Node.js? Installeer eenmalig de LTS-versie (24 of hoger)
+   van https://nodejs.org/ en sluit de installatie af.
+3. Open Start-Windows.cmd op Windows of Start-Mac.command op een Mac.
+   Er is geen aparte bouw- of installatiestap voor de website nodig.
+4. Houd het venster open. De browser opent de lokale website. Gebeurt
+   dat niet, open dan http://127.0.0.1:3000/ in Chrome of Edge.
+5. Kies Inloggen en Registreer gratis. Gebruik een fictief testadres en
+   een uniek wachtwoord. Bewaar de herstelcode direct op een veilige plek.
+6. Stop met Ctrl+C in het venster. Start later vanuit dezelfde map.
+
+Als je computer een startbestand blokkeert, laat de beveiliging aan.
+De gewone opdracht in de uitgepakte map is node start.mjs.
+Op Linux kun je dezelfde opdracht in een terminal gebruiken.
+
+De website op deze computer is een privéproef. De database begint leeg.
+Gegevens en aanmeldingen blijven lokaal in app/data.
+Deel de uitgepakte map na gebruik niet. De formulieren versturen geen mail.
+Je lokale testaccount staat los van je ChatGPT-account in de online
+leeromgeving. De GitHub-oefensite zelf gebruikt geen wachtwoorden.

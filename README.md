@@ -1,21 +1,45 @@
 # Rijreflex
 
-**[Open Rijreflex en begin met de proefles](https://zakaria-ca.github.io/rijreflex/)**
+**[Oefen gratis voor je autotheorie](https://zakaria-ca.github.io/rijreflex/)**
 
-Gratis zelfstudie voor de Nederlandse autotheorie B. Je oefent met acht korte lessen, 32 vragen, een gemengde oefentoets, persoonlijke herhaling en acht nieuwe situaties in de weekcheck.
+Kies **Start gratis proefles**. Je hoeft niets te installeren. De acht lessen bevatten 32 oefenvragen voor het Nederlandse autorijbewijs B. Na elke vraag krijg je uitleg. Je kunt ook een toets met tien vragen maken of je fouten opnieuw oefenen.
 
-## Beginnen
+## Verder leren
 
-Kies **Start gratis proefles** op de startpagina. Je kunt later in dezelfde browser met **Verder leren** doorgaan. De eerste herhaling staat de volgende dag klaar. De weekcheck opent een week na je eerste vraag.
+Ga terug naar de [oefensite](https://zakaria-ca.github.io/rijreflex/) en kies **Verder leren**. Je eerste herhaling staat de volgende dag klaar. Na een week kun je acht nieuwe situaties proberen in de weekcheck.
 
-De oefensite bewaart je antwoorden in de browser. Als je lokale gegevens wist of van apparaat wisselt, heb je daar je oude voortgang niet meer. Met geblokkeerde opslag kun je verder oefenen zolang je het tabblad openhoudt. Deze oefensite bevat geen wachtwoordvelden of database.
+Op de oefensite bewaart je browser zelf de resultaten. Wil je van apparaat wisselen, kies dan **Mijn voortgang** en **Bewaar een kopie**. Open op je andere apparaat **Mijn voortgang**, kies **Kopie openen** en selecteer het bestand. Bevestig met **Voortgang overnemen**. Bestaande lesresultaten blijven behouden. Bewaar dit persoonlijke bestand buiten GitHub.
 
-## Zonder internet
+[Download de offline oefensite](https://github.com/zakaria-ca/rijreflex/archive/refs/heads/gh-pages.zip) om de oefeningen ook zonder internet te gebruiken. Pak de zip uit en open **index.html** in een browser die lokale HTML ondersteunt.
 
-[Download de offline oefensite](https://github.com/zakaria-ca/rijreflex/archive/refs/heads/gh-pages.zip) en pak het zipbestand uit. Open **index.html** in een browser die lokale HTML ondersteunt. De lessen, foto's, tekeningen en lettertypen zitten allemaal in dat ene bestand. Een lokale kopie heeft eigen browseropslag.
+## De volledige app uitproberen
+
+De online leeromgeving gebruikt ChatGPT voor de aanmelding en een afzonderlijke database voor de resultaten. De GitHub-oefensite heeft geen toegang tot die database.
+
+Wil je de app op je eigen computer uitproberen? [Download het hele project](https://github.com/zakaria-ca/rijreflex/archive/refs/heads/main.zip). Pak het bestand uit en open **START-HIER.txt**. Met [Node.js 24 of hoger](https://nodejs.org/) kun je de lokale versie via **Start-Windows.cmd** of **Start-Mac.command** openen. Op Linux gebruik je `node start.mjs`. De lokale versie heeft eigen testaccounts met een wachtwoord en herstelcode. Gebruik een fictief testadres.
+
+Ontwikkelaars kunnen ook [een GitHub Codespace voorbereiden](https://github.com/codespaces/new?hide_repo_select=true&ref=main&repo=1497297688). Controleer eerst je gratis gebruik en eventuele kosten. De werkruimte is tijdelijk. Houd de poort privé en stop de werkruimte na gebruik.
+
+## Techniek
+
+De drie versies gebruiken dezelfde lessen, toetslogica en vormgeving. In de map **app** kun je deze opdrachten gebruiken met Node.js 24 en npm.
+
+| Opdracht | Doel |
+| --- | --- |
+| `npm ci` | Installeer de vastgelegde pakketversies. |
+| `npm test` | Controleer lessen, gastopslag, accounts, synchronisatie en formulieren. |
+| `npm run schermen` | Controleer de opbouw van de schermen in alle drie de versies. |
+| `npm run build` | Bouw de lokale app in **dist**. |
+| `npm start -- --local` | Start de lokale versie op [deze computer](http://127.0.0.1:3000/). |
+| `npm run pages` | Bouw de zelfstandige oefensite in **dist-pages**. |
+| `npm run sites` | Bouw de Worker voor de leeromgeving en neem de migraties uit **drizzle** mee. |
+
+GitHub Pages gebruikt de hoofdmap van **gh-pages**. In **main** staat dezelfde pagina in **docs**. Werk bij een wijziging ook de vooraf gebouwde lokale versie in **app/dist** bij. De build voor Pages kan optioneel via `VITE_LEEROMGEVING` naar een toegankelijke ChatGPT Site verwijzen.
+
+De Worker gebruikt de identiteit van de Sites-gateway en de D1-binding **DB**. Gebruik hem uitsluitend achter die vertrouwde gateway. In deze repository levert de build **dist-worker** op. De koppeling met de afzonderlijke Site blijft in de beheerde Sites-omgeving. De hostinggegevens, accounts, wachtlijst en berichten staan buiten de openbare broncode.
 
 ## Over de cursus
 
-Rijreflex is onafhankelijk van het CBR. De eigen oefenvragen zijn een aanvulling op je rijopleiding. Gebruik actuele leermiddelen en bespreek vragen met je instructeur. Oefen alleen als je buiten het verkeer bent.
+Rijreflex is onafhankelijk van het CBR. Deze startcursus vult je rijopleiding aan. De oefenscore voorspelt geen examenuitslag. Bespreek de actuele regels met je instructeur. Oefen alleen buiten het verkeer.
 
-De foto's komen van [Antoni Shkraba](https://www.pexels.com/photo/7144214/), [Diana](https://www.pexels.com/photo/12274676/) en [Jess Loiterton](https://www.pexels.com/photo/4601063/) via [Pexels](https://www.pexels.com/license/). De licenties van de gebruikte software en lettertypen zijn opgenomen in het HTML-bestand.
+De foto's komen van [Antoni Shkraba](https://www.pexels.com/photo/7144214/), [Diana](https://www.pexels.com/photo/12274676/) en [Jess Loiterton](https://www.pexels.com/photo/4601063/) via [Pexels](https://www.pexels.com/license/). Zie de [licenties voor de software en lettertypen](app/public/licenties).
