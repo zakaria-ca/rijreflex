@@ -58,7 +58,7 @@ if (hosted) {
     assert.match(render(<AccountPage {...base} route={route} />), /Inloggen met ChatGPT/)
   }
   assert.match(render(<Policy route="privacy" />), /Privacy/)
-  assert.match(render(<Policy route="voorwaarden" />), /Gebruiksvoorwaarden/)
+  assert.match(render(<Policy route="voorwaarden" />), /Gebruiks\u00ad?voorwaarden/)
 } else if (!pages) {
   assert.match(render(<LocalAccount {...base} route="registreren" />), /Maak je account/)
 }

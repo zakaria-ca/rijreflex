@@ -191,16 +191,17 @@ function Arrow({ path, tip, color }) {
   )
 }
 
+// Labels stay readable when the drawing is scaled down to a phone screen.
 function Caption({ x, y, text, width, pointer }) {
   const tip = { right: 'M-2 -9L10 0L-2 9Z', left: 'M2 -9L-10 0L2 9Z', down: 'M-9 -2L0 8L9 -2Z' }
   return (
     <g transform={`translate(${x} ${y})`}>
-      <rect y="-16" width={width} height="32" fill={navy} rx="13" />
+      <rect y="-18" width={width} height="36" fill={navy} rx="15" />
       <path
         d={tip[pointer]}
         transform={
           pointer === 'down'
-            ? `translate(${width / 2} 16)`
+            ? `translate(${width / 2} 18)`
             : pointer === 'right'
               ? `translate(${width} 0)`
               : undefined
@@ -209,8 +210,8 @@ function Caption({ x, y, text, width, pointer }) {
       />
       <text
         x={width / 2}
-        y="6"
-        fontSize="18"
+        y="7.5"
+        fontSize="22"
         fontFamily="inherit"
         fontWeight="700"
         textAnchor="middle"
@@ -239,7 +240,7 @@ export default function Scene({ index, revealed = false }) {
       <Arrow path={s.route} tip={s.tip} color={orange} />
       <Arrow path={s.otherRoute} tip={s.otherTip} color={blue} />
       <Car x={308} y={driverY} color={orange} />
-      <Caption x={215} y={driverY} pointer="right" width={56} text="Jij" />
+      <Caption x={211} y={driverY} pointer="right" width={60} text="Jij" />
       {revealed && (
         <g transform={`translate(${s.x} ${s.y})`}>
           <circle r={radius} stroke="white" strokeWidth="8" fill="#54f59b" fillOpacity=".22" />
@@ -255,8 +256,8 @@ export default function Scene({ index, revealed = false }) {
           <Car x={0} y={0} color={blue} rotation={s.rotation} />
         )}
       </g>
-      {index === 0 && <Caption x={381} y={34} pointer="down" width={92} text="Fietser" />}
-      {index === 2 && <Caption x={392} y={214} pointer="left" width={141} text="Voetganger" />}
+      {index === 0 && <Caption x={373} y={34} pointer="down" width={108} text="Fietser" />}
+      {index === 2 && <Caption x={392} y={214} pointer="left" width={158} text="Voetganger" />}
     </svg>
   )
 }

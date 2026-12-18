@@ -381,7 +381,7 @@ export function Dialog({ type, close, signout, code, save, email, reconnect }) {
               <button disabled={busy} className="btn danger">
                 Definitief verwijderen
               </button>
-              <button type="button" onClick={close}>
+              <button type="button" className="cancel" onClick={close}>
                 Annuleren
               </button>
             </form>
@@ -448,7 +448,7 @@ export function Policy({ route, open }) {
           </>
         ) : (
           <>
-            <h1>Gebruiksvoorwaarden</h1>
+            <h1>Gebruiks&shy;voorwaarden</h1>
             <h3>Een gratis startcursus</h3>
             <p>
               Rijreflex is een proefversie voor de Nederlandse autotheorie B. Je kunt de startcursus

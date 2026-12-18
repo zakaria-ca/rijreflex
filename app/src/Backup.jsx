@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { Download, FolderOpen } from 'lucide-react'
 import { backupText, restoreText } from './backup.js'
 
@@ -8,11 +8,14 @@ export function CopyResults({ progress, onImport }) {
   const [expanded, toggle] = useState(false)
   const [working, wait] = useState(false)
   const [status, inform] = useState('')
+  const [chosen, name] = useState('')
+  const id = useId()
   async function load(e) {
     warn('')
     inform('')
     select(null)
     const file = e.target.files?.[0]
+    name(file?.name || '')
     if (!file) return
     if (file.size > 24576) return warn('Kies een klein voortgangsbestand van Rijreflex.')
     try {
@@ -54,6 +57,7 @@ export function CopyResults({ progress, onImport }) {
           onClick={() => {
             toggle(!expanded)
             select(null)
+            name('')
             warn('')
             inform('')
           }}
@@ -64,10 +68,27 @@ export function CopyResults({ progress, onImport }) {
       </div>
       {expanded && (
         <div className="self">
-          <label>
+          {/* The browser's own file field shows English, truncated text on small phones. */}
+          <strong className="fileTitle" id={id + 'titel'}>
             Je voortgangsbestand
-            <input type="file" accept=".json,application/json" onChange={load} disabled={working} />
-          </label>
+          </strong>
+          <div className="filePick">
+            <label className="btn secondary fileButton">
+              <input
+                type="file"
+                accept=".json,application/json"
+                onChange={load}
+                disabled={working}
+                aria-labelledby={id + 'titel ' + id + 'knop'}
+                aria-describedby={id + 'naam'}
+              />
+              <FolderOpen size={18} aria-hidden="true" />
+              <span id={id + 'knop'}>Kies een bestand</span>
+            </label>
+            <span id={id + 'naam'} className="fileName">
+              {chosen || 'Nog geen bestand gekozen'}
+            </span>
+          </div>
           <p className="note">
             Kies alleen een kopie die je zelf bij Rijreflex hebt opgeslagen. Je kunt zo ook resultaten
             van de oefensite overnemen.

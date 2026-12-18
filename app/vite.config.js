@@ -24,5 +24,8 @@ export default defineConfig(({ mode }) => {
       alias: { '@profile': fileURLToPath(new URL('./src/' + profile + '.jsx', import.meta.url)) },
     },
     server: { proxy: { '/api': 'http://127.0.0.1:3000' } },
+    // Keep every font a separate file. A small font inlined as a data: URL is
+    // blocked by the Content-Security-Policy of the local server and the Worker.
+    build: { assetsInlineLimit: (file) => (file.endsWith('.woff2') ? false : undefined) },
   }
 })

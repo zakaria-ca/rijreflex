@@ -98,7 +98,7 @@ export function Policy({ route }) {
           </>
         ) : (
           <>
-            <h1>Gebruiksvoorwaarden</h1>
+            <h1>Gebruiks&shy;voorwaarden</h1>
             <p>
               Je kunt deze oefencursus gratis gebruiken voor persoonlijke studie. De lessen en
               zelfgeschreven oefenvragen behandelen een selectie van de Nederlandse verkeersregels voor

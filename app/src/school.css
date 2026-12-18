@@ -318,7 +318,9 @@ progress::-moz-progress-bar {
 .quiz h1 {
   font-size: clamp(21px, 1.9vw, 28px);
   line-height: 1.35;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
+  word-spacing: 0.03em;
+  text-wrap: pretty;
   margin-bottom: 26px;
   font-weight: 670;
 }
@@ -592,23 +594,74 @@ button.underline,
 .notice .underline {
   font-weight: 600;
 }
-input[type='file'] {
-  overflow: hidden;
-  padding: 0.75rem;
-  min-width: 0;
-  width: 100%;
-  border: 1px dashed #9caabd;
-  border-radius: 8px;
+.fileTitle {
+  display: block;
+  font-weight: 650;
 }
-input[type='file']::file-selector-button {
-  color: var(--ink);
-  background: var(--wash);
-  padding: 0.5rem 0.85rem;
-  margin-right: 1rem;
-  border: 1px solid var(--line);
-  border-radius: 6px;
+.filePick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.875rem;
+  margin-top: 0.6rem;
+}
+.fileButton {
+  position: relative;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.05rem;
+  gap: 8px;
+  font-size: 0.97rem;
   cursor: pointer;
-  font: inherit;
+}
+.fileButton input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.fileButton:focus-within {
+  outline: 3px solid #1665d7;
+  outline-offset: 4px;
+}
+.fileButton:has(input:focus:not(:focus-visible)) {
+  outline: none;
+}
+.fileButton:has(input:disabled) {
+  opacity: 0.68;
+  cursor: default;
+}
+.fileName {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--secondary);
+  font-size: 0.95rem;
+}
+.copies .self .note {
+  margin-top: 0.85rem;
+}
+.cancel {
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.cancel:hover:not(:disabled) {
+  color: var(--accent);
+}
+.dashboard .account {
+  margin-top: clamp(1rem, 1.55vw, 1.5rem);
+  padding: clamp(1.5rem, 2.5vw, 2.45rem);
+}
+.result .listHead {
+  margin-top: 1.9rem;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+  word-spacing: 0.04em;
+}
+.introduction .actions .btn {
+  margin-right: 0;
 }
 .note {
   color: var(--secondary);
@@ -716,5 +769,20 @@ a {
   .self .btn {
     padding-inline: 0.75rem;
     overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 560px) {
+  .reading .box {
+    padding: 1.25rem 1.125rem 1.375rem;
+  }
+  .reading .lessonhead {
+    margin: -1.25rem -1.125rem 0;
+    padding: 1.25rem 1.125rem 1.375rem;
+    border-radius: 12px 12px 0 0;
+  }
+  .reading .box > .btn,
+  .resume .btn,
+  .introduction .actions .btn {
+    width: 100%;
   }
 }

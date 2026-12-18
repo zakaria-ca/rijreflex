@@ -202,7 +202,7 @@ function Remove({ close, remove }) {
           <button className="btn danger" disabled={busy}>
             Definitief verwijderen
           </button>
-          <button type="button" disabled={busy} onClick={close}>
+          <button type="button" className="cancel" disabled={busy} onClick={close}>
             Annuleren
           </button>
         </form>
@@ -259,7 +259,7 @@ export function Policy({ route }) {
           </>
         ) : (
           <>
-            <h1>Gebruiksvoorwaarden</h1>
+            <h1>Gebruiks&shy;voorwaarden</h1>
             <p>
               Deze gratis startcursus voor rijbewijs B bevat eigen oefenvragen over een selectie van de
               Nederlandse verkeersregels. Gebruik de lessen ter aanvulling op je rijopleiding. Controleer

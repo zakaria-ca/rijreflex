@@ -34,6 +34,15 @@ ul {
 body {
   font-size: 1.0625rem;
 }
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+main {
+  flex: 1 0 auto;
+}
 body:has(.reading, .quiz, .dashboard, .all, .narrow) {
   background: var(--wash);
 }
@@ -79,6 +88,8 @@ svg.sign,
 .scene svg {
   stroke-width: initial;
 }
+/* Plus Jakarta Sans has a narrow word space (0.18em). Negative tracking removes
+   part of it twice per gap, so add word spacing back to keep words apart. */
 h1,
 h2,
 h3,
@@ -86,7 +97,9 @@ h3,
   font-family: var(--display);
   line-height: 1.18;
   font-weight: 690;
-  letter-spacing: -0.043em;
+  letter-spacing: -0.04em;
+  word-spacing: 0.08em;
+  text-wrap: balance;
 }
 h1 {
   font-size: clamp(2rem, 4vw, 3.3rem);
@@ -97,6 +110,7 @@ h2 {
 h3 {
   font-size: clamp(1.375rem, 2vw, 1.85rem);
   letter-spacing: -0.03em;
+  word-spacing: 0.05em;
 }
 .wrap,
 .nav {
@@ -159,8 +173,18 @@ nav button:hover,
 .link:hover,
 .how:hover,
 .footLinks > *:hover,
-nav a[aria-current='page'] {
+nav a[aria-current='page'],
+nav button.current {
   color: var(--accent);
+}
+nav > a[aria-current='page'],
+nav button.current {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.5em;
+}
+.dropdown a[aria-current='page'] {
+  font-weight: 650;
 }
 nav button[aria-expanded='true'] svg {
   transform: rotate(180deg);
@@ -256,7 +280,7 @@ nav button[aria-expanded='true'] svg {
   font-size: min(5.35vw, 4.82rem);
   font-weight: 660;
   letter-spacing: -0.047em;
-  word-spacing: 0.04em;
+  word-spacing: 0.09em;
   line-height: 1.095;
   margin: 0.32em 0 0.36em;
 }
@@ -396,8 +420,9 @@ nav button[aria-expanded='true'] svg {
 .topicTitle {
   font-size: clamp(1.19rem, 1.55vw, 1.45rem);
   letter-spacing: -0.03em;
+  word-spacing: 0.05em;
   line-height: 1.26;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .topic .row {
   font-size: 0.94rem;
@@ -460,9 +485,11 @@ nav button[aria-expanded='true'] svg {
 .plans li {
   gap: 12px;
   margin: 9px 0;
+  align-items: flex-start;
 }
 .plans li svg {
   width: 19px;
+  margin-top: 0.22em;
   color: #137357;
 }
 .plans .dark li svg {
@@ -470,6 +497,14 @@ nav button[aria-expanded='true'] svg {
 }
 .plans .btn {
   margin-top: auto;
+}
+.plans .dark .soon {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: auto;
+  font-size: 0.95rem;
+  color: #ffd2b5;
 }
 .dark {
   color: white;

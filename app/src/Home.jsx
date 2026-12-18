@@ -14,6 +14,7 @@ import {
   RotateCcw,
   CircleCheck,
   Mail,
+  Clock3,
 } from 'lucide-react'
 import { Logo, Collage, Sign } from './Art'
 import { lessons } from './lessons'
@@ -52,6 +53,9 @@ export function Header({ email, route, pending }) {
     }
   }, [])
   useEffect(close, [route])
+  const here = (name) => (name === route ? 'page' : undefined)
+  const learning =
+    route === 'lessen' || route === 'mijn' || route === 'herhalen' || route.startsWith('les/')
   return (
     <header
       id="home"
@@ -66,6 +70,7 @@ export function Header({ email, route, pending }) {
           <div className="drop">
             <button
               ref={toggleLessons}
+              className={learning ? 'current' : undefined}
               aria-controls={drop ? 'lesson-links' : undefined}
               aria-expanded={drop}
               onClick={() => setDrop(!drop)}
@@ -74,22 +79,30 @@ export function Header({ email, route, pending }) {
             </button>
             {drop && (
               <div id="lesson-links" className="dropdown">
-                <a href="#lessen">
+                <a
+                  href="#lessen"
+                  aria-current={route === 'lessen' || route.startsWith('les/') ? 'page' : undefined}
+                >
                   <BookOpen /> Alle theorielessen
                 </a>
-
-                <a href="#mijn" aria-current={route === 'mijn' ? 'page' : undefined}>
+                <a href="#mijn" aria-current={here('mijn')}>
                   <ChartNoAxesColumn /> Mijn voortgang
                 </a>
-                <a href="#herhalen">
+                <a href="#herhalen" aria-current={here('herhalen')}>
                   <RotateCcw /> Slim herhalen
                 </a>
               </div>
             )}
           </div>
-          <a href="#oefentoets">Oefentoets</a>
-          <a href="#pakketten">Pakketten</a>
-          <a href="#vragen">Veelgestelde vragen</a>
+          <a href="#oefentoets" aria-current={here('oefentoets')}>
+            Oefentoets
+          </a>
+          <a href="#pakketten" aria-current={here('pakketten')}>
+            Pakketten
+          </a>
+          <a href="#vragen" aria-current={here('vragen')}>
+            Veelgestelde vragen
+          </a>
         </nav>
         <a
           href={pages ? (schoolUrl ? schoolUrl + '#inloggen' : '#mijn') : email ? '#mijn' : '#inloggen'}
@@ -124,7 +137,7 @@ export function Header({ email, route, pending }) {
 const topics = [
   'Voorrang',
   'Afslaan',
-  'Verkeersborden',
+  'Verkeers\u00adborden',
   'Snelheid',
   'Inhalen',
   'Parkeren',
@@ -269,7 +282,9 @@ export function Home({ open, progress }) {
                   Bekijk de wachtlijst
                 </a>
               ) : (
-                <p className="minor">De startdatum is nog niet bekend.</p>
+                <p className="soon">
+                  <Clock3 size={18} /> De startdatum is nog niet bekend.
+                </p>
               )
             ) : (
               <button className="btn" onClick={() => open('wachtlijst')}>

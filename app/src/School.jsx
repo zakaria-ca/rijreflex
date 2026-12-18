@@ -36,6 +36,8 @@ function Go({ href, children, onClick, alt = false }) {
   return href ? <a href={href} {...props} /> : <button onClick={onClick} {...props} />
 }
 
+const resumeLabel = (draft) => 'Verder met vraag\u00a0' + (draft.length + 1) + '\u00a0van\u00a04'
+
 function Lesson({ n, start, draft }) {
   const [unfold, reveal] = useState(false)
   const lesson = lessons[n]
@@ -45,13 +47,13 @@ function Lesson({ n, start, draft }) {
       <div className="box">
         <div className={'lessonhead color' + n}>
           <Sign n={n} />
-          <div>Les {n + 1} van 8 · 4 vragen</div>
+          <div>{'Les\u00a0' + (n + 1) + '\u00a0van\u00a08 · 4\u00a0vragen'}</div>
           <h1>{lesson.title}</h1>
           <p>{lesson.intro}</p>
         </div>
         {draft && (
           <div className="resume">
-            <Go onClick={() => start(draft)}>Verder met vraag {draft.length + 1} van 4</Go>
+            <Go onClick={() => start(draft)}>{resumeLabel(draft)}</Go>
             <p>Je eerdere antwoorden tellen mee. Je kunt de uitleg hieronder nog eens lezen.</p>
           </div>
         )}
@@ -76,9 +78,7 @@ function Lesson({ n, start, draft }) {
           </button>
           {unfold && <p>{recall[n].explanation}</p>}
         </div>
-        <Go onClick={() => start(draft)}>
-          {draft ? 'Verder met vraag ' + (draft.length + 1) + ' van 4' : 'Start de vragen'}
-        </Go>
+        <Go onClick={() => start(draft)}>{draft ? resumeLabel(draft) : 'Start de vragen'}</Go>
       </div>
     </div>
   )
@@ -138,6 +138,11 @@ function Quiz({ run, start, stop, save, today }) {
               ? 'Lees de uitleg nog eens en bedenk welk detail je de volgende keer helpt.'
               : 'Mooi gedaan! Probeer bij de volgende rit als passagier hardop te voorspellen wat andere weggebruikers gaan doen.'}
           </p>
+          {wrong.length > 0 && (
+            <h2 className="listHead">
+              {wrong.length === 1 ? 'Bekijk je fout' : 'Bekijk je ' + wrong.length + ' fouten'}
+            </h2>
+          )}
           {wrong.map((item) => (
             <details key={item.prompt}>
               <summary>{item.prompt}</summary>
@@ -311,7 +316,7 @@ function Dashboard({ progress, email, open, signout, today, save, profile }) {
             <RotateCcw /> Slim herhalen
           </h3>
           <p>
-            {due.length ? due.length + ' te herhalen. ' : ''}
+            {due.length ? due.length + (due.length === 1 ? ' vraag' : ' vragen') + ' te herhalen. ' : ''}
             {agenda(next)} {mistakes.length > 0 && 'Je kunt ook direct je fouten oefenen.'}
           </p>
           <Go href="#herhalen">Mijn herhalingen</Go>
@@ -404,9 +409,10 @@ export function School(props) {
     )
   }
   const wait = progress.started == null ? null : progress.started + 7 - today
+  const known = ['herhalen', 'oefentoets', 'weekcheck'].includes(route)
   return (
     <div className="wrap section reading">
-      <Back />
+      {known ? <Back /> : <Back href="#home">Home</Back>}
       <div className="box introduction">
         {route === 'herhalen' ? (
           <>
@@ -499,7 +505,15 @@ export function School(props) {
         ) : (
           <>
             <h1>Pagina niet gevonden</h1>
-            <Go href="#home">Naar de startpagina</Go>
+            <p>
+              Deze pagina bestaat niet of is verplaatst. Kies een les of ga terug naar de startpagina.
+            </p>
+            <div className="actions">
+              <Go href="#home">Naar de startpagina</Go>
+              <Go href="#lessen" alt>
+                Alle lessen
+              </Go>
+            </div>
           </>
         )}
       </div>
