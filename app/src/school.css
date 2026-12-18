@@ -2110,3 +2110,37 @@ details {
     transform: none;
   }
 }
+
+.depth {
+  background: #f0f4ff;
+  color: #182b50;
+  padding: 16px;
+  margin: 14px 0;
+  border-radius: 18px;
+  line-height: 1.55;
+}
+.depth-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: white;
+  padding: 4px;
+  border-radius: 28px;
+  margin-bottom: 12px;
+}
+.depth-switch button {
+  background: transparent;
+  color: #23449e;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  border-radius: 24px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.depth-switch button[aria-pressed=true] {
+  background: #194cd9;
+  color: white;
+}
+.depth p { margin: 6px 0; font-size: 16px; }
+.depth small { display: block; margin-top: 12px; color: #405581; }

@@ -1,3 +1,4 @@
+import Explanation from './Explanation'
 import { useEffect, useRef, useState } from 'react'
 import { Check, X } from 'lucide-react'
 import {
@@ -212,6 +213,7 @@ function feedbackText(correct, sure, keeps) {
 }
 
 function Quiz({ run, start, stop, save, today }) {
+  const [pro, setPro] = useState(false)
   const [pos, move] = useState(run.draft.length)
   const [results, set] = useState(run.draft)
   const [sures, setSures] = useState([])
@@ -447,6 +449,9 @@ function Quiz({ run, start, stop, save, today }) {
               )}
               <p>{q.explanation}</p>
             </div>
+            {mode === "les" && n === 0 && (
+              <Explanation question={q} picked={picked} pro={pro} setPro={setPro} />
+            )}
             <Go onClick={nextQuestion}>{pos + 1 === total ? 'Bekijk resultaat' : 'Volgende vraag'}</Go>
           </div>
         )}
