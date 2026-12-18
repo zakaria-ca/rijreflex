@@ -2,10 +2,10 @@ import { pages, hosted, schoolUrl } from './edition'
 import { useState, useRef, useEffect } from 'react'
 import { ChevronDown, Menu, X, Plus } from 'lucide-react'
 import { Logo, DrivingPhoto } from './Art'
-import { lessons } from './lessons'
-import { questions } from './practice'
+import { lessons, modules, order, lessonHref, lessonNumber } from './lessons'
+import { questions, lessonSize } from './practice'
 import { signCount } from './signs'
-import { examSize, examMinutes } from './exam'
+import { examSize, examMinutes, examPass } from './exam'
 
 const questionCount = questions.length
 
@@ -45,11 +45,8 @@ export function Header({ email, route, pending }) {
   useEffect(close, [route])
   const here = (name) => (name === route ? 'page' : undefined)
   const learning =
-    route === 'lessen' ||
-    route === 'mijn' ||
-    route === 'herhalen' ||
-    route === 'oefentoets' ||
-    route.startsWith('les/')
+    route.startsWith('les') ||
+    ['mijn', 'herhalen', 'oefentoets', 'weekcheck', 'kijktraining', 'methode'].includes(route)
   return (
     <header
       id="home"
@@ -73,10 +70,7 @@ export function Header({ email, route, pending }) {
             </button>
             {drop && (
               <div id="lesson-links" className="dropdown">
-                <a
-                  href="#lessen"
-                  aria-current={route === 'lessen' || route.startsWith('les/') ? 'page' : undefined}
-                >
+                <a href="#lessen" aria-current={route.startsWith('les') ? 'page' : undefined}>
                   Alle theorielessen
                 </a>
                 <a href="#mijn" aria-current={here('mijn')}>
@@ -85,8 +79,14 @@ export function Header({ email, route, pending }) {
                 <a href="#herhalen" aria-current={here('herhalen')}>
                   Slim herhalen
                 </a>
+                <a href="#kijktraining" aria-current={here('kijktraining')}>
+                  Kijktraining
+                </a>
                 <a href="#oefentoets" aria-current={here('oefentoets')}>
                   Oefentoets
+                </a>
+                <a href="#methode" aria-current={here('methode')}>
+                  Zo leer je
                 </a>
               </div>
             )}
@@ -133,37 +133,62 @@ export function Header({ email, route, pending }) {
   )
 }
 
-const topics = [
-  'Voorrang',
-  'Afslaan',
-  'Verkeers\u00adborden',
-  'Snelheid',
-  'Inhalen',
-  'Parkeren',
-  'Verlichting',
-  'Veiligheid',
-]
-export function Topics({ scores, all = false }) {
+// Lessen als kaarten, in de volgorde van het leerpad.
+export function Topics({ scores, drafts, ids }) {
   return (
     <div className="grid topics">
-      {lessons.slice(0, all ? 8 : 4).map((l, n) => {
-        const score = scores[n]
+      {ids.map((id) => {
+        const lesson = lessons[id]
+        const score = scores[id]
+        const size = lessonSize(id)
+        const state =
+          score === size
+            ? 'Alles goed'
+            : score !== undefined
+              ? 'Gemaakt'
+              : drafts?.[id]
+                ? 'Bezig'
+                : 'Nieuw'
         return (
-          <a key={l.title} href={'#les/' + (n + 1)} className="topic">
+          <a key={id} href={lessonHref(id)} className="topic">
             <span className="topicHead">
-              <span className="num" aria-label={'Les ' + (n + 1)}>
-                {n + 1}
+              <span className="num">
+                <span className="visually-hidden">Les </span>
+                {lessonNumber(id)}
               </span>
-              <span className={'pill' + (score === 4 ? ' done' : score !== undefined ? ' busy' : '')}>
-                {score === undefined ? 'Nieuw' : score === 4 ? 'Alles goed' : 'Gemaakt'}
+              <span className={'pill' + (score === size ? ' done' : state !== 'Nieuw' ? ' busy' : '')}>
+                {state}
               </span>
             </span>
-            <span className="topicTitle">{all ? l.title : topics[n]}</span>
+            <span className="topicTitle">{lesson.title}</span>
             <span className="topicMeta">
-              {score !== undefined ? score + ' van 4 goed' : '4 vragen'}
+              {score !== undefined ? score + ' van ' + size + ' goed' : size + ' vragen'}
               <span className="bar" aria-hidden="true">
-                <i style={{ width: ((score ?? 0) / 4) * 100 + '%' }} />
+                <i style={{ width: ((score ?? 0) / size) * 100 + '%' }} />
               </span>
+            </span>
+          </a>
+        )
+      })}
+    </div>
+  )
+}
+
+// De zes modules van het leerpad als grote, gekleurde kaarten.
+export function Modules({ scores }) {
+  return (
+    <div className="grid modules">
+      {modules.map((m, i) => {
+        const done = m.lessons.filter((id) => scores[id] != null).length
+        return (
+          <a key={m.id} href={'#lessen/' + m.id} className={'moduleCard tone' + i}>
+            <span className="moduleNum" aria-hidden="true">
+              {i + 1}
+            </span>
+            <span className="moduleTitle">{m.title}</span>
+            <span className="moduleText">{m.text}</span>
+            <span className="moduleMeta">
+              {m.lessons.length} lessen{done ? ' · ' + done + ' gedaan' : ''}
             </span>
           </a>
         )
@@ -176,26 +201,38 @@ const faq = [
   [
     'Kan ik zonder account beginnen?',
     pages
-      ? 'Ja. Je kunt alle acht lessen en de oefentoets direct maken. Je voortgang blijft bewaard in deze browser. Je kunt een kopie opslaan bij Mijn voortgang.'
+      ? 'Ja. Je kunt alle ' +
+        lessons.length +
+        ' lessen, de kijktraining en het oefenexamen direct maken. Je voortgang blijft bewaard in deze browser. Je kunt een kopie opslaan bij Mijn voortgang.'
       : hosted
         ? 'Ja. Je kunt meteen oefenen. Log in met ChatGPT om verder te gaan op een ander apparaat. Je kunt je eigen gastresultaten daarna zelf overnemen.'
-        : 'Ja. Alle acht lessen en de oefentoets zijn gratis. Zonder account blijft je voortgang in deze browser op dit apparaat staan.',
+        : 'Ja. Alle ' +
+          lessons.length +
+          ' lessen, de kijktraining en het oefenexamen zijn gratis. Zonder account blijft je voortgang in deze browser op dit apparaat staan.',
   ],
   [
     'Hoe werkt slim herhalen?',
-    'Na je eerste antwoord komt een vraag de volgende dag terug. Gaat het goed, dan wordt de tijd ertussen langer. Bij een fout krijg je direct uitleg en kun je de vraag ook meteen opnieuw oefenen. In Mijn voortgang zie je wanneer er weer vragen klaarstaan.',
+    'Na je eerste antwoord komt een vraag de volgende dag terug. Gaat het goed, dan wordt de tijd ertussen langer: drie, zeven en veertien dagen. Bij een fout krijg je direct uitleg en begin je weer bij één dag. Wist je het zeker maar was het fout, dan noemen we dat een blinde vlek. Die oefen je extra.',
   ],
   [
     'Zijn dit officiële CBR-vragen?',
-    'Rijreflex is onafhankelijk. We maken onze eigen oefenvragen voor het Nederlandse autorijbewijs B. De oefentoets bestaat uit tien vragen en voorspelt je examenuitslag niet. Kijk voor het officiële theorie-examen op de website van het CBR.',
+    'Rijreflex is onafhankelijk. We maken onze eigen oefenvragen voor het Nederlandse autorijbewijs B. Het oefenexamen heeft dezelfde opzet als het CBR-examen (' +
+      examSize +
+      ' vragen, ' +
+      examMinutes +
+      ' minuten, ' +
+      examPass +
+      ' goed), maar voorspelt je uitslag niet. Kijk voor het officiële theorie-examen op de website van het CBR.',
   ],
   [
     'Is het gratis pakket genoeg voor mijn theorie-examen?',
-    'Het startpakket behandelt een selectie verkeersregels. Gebruik het naast je theorieboek of rijopleiding. Bespreek lastige situaties met je instructeur en controleer of je alle examenonderwerpen hebt behandeld.',
+    'Rijreflex Start heeft ' +
+      lessons.length +
+      ' lessen over de belangrijkste onderwerpen van het theorie-examen. Gebruik het naast je theorieboek of rijopleiding. Bespreek lastige situaties met je instructeur en kijk bij het CBR welke onderwerpen er op het examen komen.',
   ],
   [
     'Wanneer komt Rijreflex Compleet uit?',
-    'We werken aan extra lessen en langere toetsen. De prijs en startdatum staan nog niet vast. Je kunt de huidige acht lessen kosteloos blijven gebruiken.',
+    'We werken aan nog meer kijkoefeningen en oefenexamens. De prijs en startdatum staan nog niet vast. Je kunt alle huidige lessen kosteloos blijven gebruiken.',
   ],
 ]
 
@@ -213,11 +250,11 @@ export function Home({ open, progress }) {
               Haal je theorie. <span>Stap voor stap.</span>
             </h1>
             <p>
-              Oefen herkenbare verkeerssituaties in korte lessen. Je ziet direct waarom een antwoord goed
-              of fout is en je herhaalt precies wat je nog lastig vindt.
+              Korte lessen met echte verkeerssituaties. Je voorspelt eerst, oefent daarna en zegt hoe
+              zeker je bent. Rijreflex laat precies terugkomen wat je nog lastig vindt.
             </p>
             <div className="actions">
-              <a className="btn" href={active ? '#mijn' : '#les/1'}>
+              <a className="btn" href={active ? '#mijn' : lessonHref(order[0])}>
                 {active ? 'Verder leren' : 'Start gratis proefles'}
               </a>
               <button className="how" onClick={() => open('uitleg')}>
@@ -226,7 +263,7 @@ export function Home({ open, progress }) {
             </div>
             <ul className="stats">
               <li>
-                <b>8</b>lessen
+                <b>{lessons.length}</b>lessen
               </li>
               <li>
                 <b>{questionCount}</b>oefenvragen
@@ -246,31 +283,44 @@ export function Home({ open, progress }) {
         <div className="wrap section">
           <div className="row sectionHead">
             <div>
-              <span className="overline">Theorielessen</span>
-              <h2>Wat wil je oefenen?</h2>
+              <span className="overline">Leerpad</span>
+              <h2>Alles voor je theorie, in zes modules</h2>
             </div>
             <a href="#lessen" className="link">
-              Alle lessen
+              Alle {lessons.length} lessen
             </a>
           </div>
-          <Topics scores={progress.scores} />
+          <Modules scores={progress.scores} />
         </div>
       </section>
       <section className="wrap section">
-        <span className="overline">Zo werkt het</span>
-        <h2>In drie stappen klaar voor je examen</h2>
-        <ol className="grid steps" style={{ marginTop: '1.75rem' }}>
+        <div className="row sectionHead">
+          <div>
+            <span className="overline">Zo leer je</span>
+            <h2>Een methode die écht blijft hangen</h2>
+          </div>
+          <a href="#methode" className="link">
+            Waarom dit werkt
+          </a>
+        </div>
+        <ol className="grid steps">
+          <li>
+            <h3>Voorspel eerst</h3>
+            <p>
+              Elke les begint met een vraag. Ook een foute gok helpt je de uitleg beter te onthouden.
+            </p>
+          </li>
           <li>
             <h3>Leer de regel</h3>
-            <p>Elke les legt één onderwerp kort en duidelijk uit, met voorbeelden uit het verkeer.</p>
+            <p>Korte uitleg met voorbeelden uit het verkeer en een samenvatting om te onthouden.</p>
           </li>
           <li>
-            <h3>Oefen met uitleg</h3>
-            <p>Na elke vraag zie je meteen waarom het antwoord klopt. Een hint helpt als je twijfelt.</p>
+            <h3>Zeker of twijfel?</h3>
+            <p>Bij elke vraag zeg je hoe zeker je bent. Zo vind je je blinde vlekken.</p>
           </li>
           <li>
-            <h3>Herhaal en test</h3>
-            <p>Fouten komen vanzelf terug. Daarna test je jezelf met een oefenexamen op tijd.</p>
+            <h3>Herhaal op tijd</h3>
+            <p>Vragen komen terug na 1, 3, 7 en 14 dagen. Precies als je ze bijna vergeten bent.</p>
           </li>
         </ol>
       </section>
@@ -278,12 +328,23 @@ export function Home({ open, progress }) {
         <div className="wrap section grid features">
           <article className="box dark feature">
             <span className="tag">Nieuw</span>
+            <h3>Kijktraining</h3>
+            <p>
+              Bewegende verkeerssituaties die bevriezen op het spannendste moment. Jij voorspelt wat er
+              gebeurt. Zo leer je gevaar eerder zien.
+            </p>
+            <a className="btn" href="#kijktraining">
+              Start de kijktraining
+            </a>
+          </article>
+          <article className="box mint feature">
+            <span className="tag green">Zoals het CBR</span>
             <h3>Oefenexamen op tijd</h3>
             <p>
-              {examSize} vragen uit alle onderwerpen, {examMinutes} minuten de tijd en pas aan het eind
-              je uitslag. Zo went je aan het echte examengevoel.
+              {examSize} vragen uit alle lessen, {examMinutes} minuten de tijd en {examPass} goed om te
+              slagen. Zo went je aan het echte examengevoel.
             </p>
-            <a className="btn" href="#examen">
+            <a className="btn green" href="#examen">
               Start oefenexamen
             </a>
           </article>
@@ -307,12 +368,12 @@ export function Home({ open, progress }) {
           <article className="box">
             <span className="tag">Gratis</span>
             <h3>Rijreflex Start</h3>
-            <p>Leg je basis met korte lessen voor de auto.</p>
+            <p>Alle onderwerpen van het theorie-examen auto in korte lessen.</p>
             <ul>
               {[
-                '8 lessen en 32 oefenvragen',
-                'Persoonlijke herhaling met uitleg',
-                'Oefentoets, oefenexamen en weekcheck',
+                lessons.length + ' lessen en ' + questionCount + ' oefenvragen',
+                'Kijktraining met bewegende situaties',
+                'Slim herhalen, oefentoets, oefenexamen en weekcheck',
               ].map((t) => (
                 <li key={t}>{t}</li>
               ))}
@@ -326,13 +387,11 @@ export function Home({ open, progress }) {
             <h3>Rijreflex Compleet</h3>
             <p>Meer oefenmateriaal voor je voorbereiding op het theorie-examen.</p>
             <ul>
-              {[
-                'Alles uit Rijreflex Start',
-                'Meer onderwerpen en kijkoefeningen',
-                'Uitgebreide oefenexamens',
-              ].map((t) => (
-                <li key={t}>{t}</li>
-              ))}
+              {['Alles uit Rijreflex Start', 'Nog meer kijkoefeningen', 'Extra oefenexamens'].map(
+                (t) => (
+                  <li key={t}>{t}</li>
+                ),
+              )}
             </ul>
             {pages ? (
               schoolUrl ? (
@@ -396,7 +455,7 @@ export function Home({ open, progress }) {
             <h2>Klaar om te beginnen?</h2>
             <p>De eerste les duurt maar een paar minuten. Je hebt geen account nodig.</p>
           </div>
-          <a className="btn" href={active ? '#mijn' : '#les/1'}>
+          <a className="btn" href={active ? '#mijn' : lessonHref(order[0])}>
             {active ? 'Verder leren' : 'Start gratis proefles'}
           </a>
         </div>
@@ -413,6 +472,7 @@ export function Footer({ open }) {
           <Logo />
           <div className="footLinks">
             <a href="#lessen">Lessen</a>
+            <a href="#kijktraining">Kijktraining</a>
             <a href="#examen">Oefenexamen</a>
             <a href="#borden">Verkeersborden</a>
             <a href="#mijn">Mijn voortgang</a>

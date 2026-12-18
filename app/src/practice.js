@@ -1,38 +1,67 @@
 import { lessons } from './lessons.js'
 
-export const questions = lessons.flatMap((lesson, topic) =>
-  lesson.questions.map((q, index) => ({
-    ...q,
-    topic,
-    key: topic * 4 + index,
-    scene: topic < 2 && index < 2 ? topic * 2 + index : null,
-  })),
-)
+// Elke vraag heeft een vaste sleutel. Opgeslagen herhalingen verwijzen naar die sleutel.
+export const questions = lessons
+  .flatMap((lesson) => lesson.questions.map((q) => ({ ...q, topic: lesson.id, scene: q.scene ?? null })))
+  .sort((a, b) => a.key - b.key)
+export const byKey = new Map(questions.map((q) => [q.key, q]))
+if (byKey.size !== questions.length) throw Error('Twee vragen hebben dezelfde sleutel.')
 
-export const initial = { scores: {}, cards: {}, started: null, test: null, week: null, lastLesson: null }
+// De vragen van één les, in vaste volgorde. Een onderbroken les gaat zo verder bij dezelfde vraag.
+export const lessonQuestions = (id) => questions.filter((q) => q.topic === id)
+export const lessonSize = (id) => lessons[id]?.questions.length ?? 0
+
+export const initial = {
+  v: 2,
+  scores: {},
+  cards: {},
+  started: null,
+  test: null,
+  week: null,
+  lastLesson: null,
+}
 export function day(now = new Date()) {
   // A local calendar day keeps tomorrow's review available from morning onwards.
   return Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000)
 }
 
-export function record(previous, correct, today) {
+const gaps = [0, 1, 3, 7, 14]
+
+// Gespreid herhalen met zekerheid. Een fout die je zeker wist, is een blinde vlek (b: 1).
+// Zulke fouten onthoud je na uitleg vaak goed, maar ze kunnen na een week terugkomen.
+// Daarom blijft de markering staan tot je de vraag drie keer op een later moment goed had.
+// sure: true (zeker), false (twijfel) of undefined (niet gevraagd).
+export function record(previous, correct, today, sure) {
+  const blind = previous?.b === 1
+  if (!correct)
+    return sure === true || blind ? { level: 0, due: today + 1, b: 1 } : { level: 0, due: today + 1 }
   // Only a successful retrieval on a later, scheduled day increases the gap.
-  if (!correct) return { level: 0, due: today + 1 }
   if (previous?.level && today < previous.due) return previous
-  const level = Math.min(4, (previous?.level || 0) + 1)
-  return { level, due: today + [0, 1, 3, 7, 14][level] }
+  // Goed maar getwijfeld: morgen nog eens, zodat het echt blijft hangen.
+  const level = sure === false ? 1 : Math.min(4, (previous?.level || 0) + 1)
+  const card = { level, due: today + gaps[level] }
+  if (blind && level < 3) card.b = 1
+  return card
 }
 
 export function review(cards, today) {
   const keys = Object.keys(cards)
     .map(Number)
-    .filter((k) => questions[k])
+    .filter((k) => byKey.has(k))
     .sort((a, b) => cards[a].due - cards[b].due || cards[a].level - cards[b].level)
   return {
     due: keys.filter((k) => cards[k].due <= today),
     mistakes: keys.filter((k) => cards[k].level === 0),
+    blind: keys.filter((k) => cards[k].b === 1),
     next: keys.length ? cards[keys[0]].due - today : null,
   }
+}
+
+// [goed en zeker, fout en zeker, goed met twijfel, fout met twijfel]
+export function tally(conf, correct, sure) {
+  const next = Array.isArray(conf) && conf.length === 4 ? conf.slice() : [0, 0, 0, 0]
+  next[(sure ? 0 : 2) + (correct ? 0 : 1)]++
+  return next
 }
 
 export function shuffle(values) {
@@ -43,12 +72,14 @@ export function shuffle(values) {
   }
   return copy
 }
-export function generateTest() {
-  const first = shuffle(lessons.map((_, i) => i * 4 + Math.floor(Math.random() * 4)))
-  const extra = shuffle(questions.map((q) => q.key).filter((k) => !first.includes(k)))
-  while (first.length < 10) {
-    const ix = extra.findIndex((k) => questions[k].topic !== questions[first.at(-1)].topic)
-    first.push(extra.splice(ix, 1)[0])
-  }
-  return first
+
+// Tien vragen uit tien verschillende lessen. Afwisselen tussen onderwerpen helpt je
+// om te herkennen welke regel bij welke situatie hoort.
+export function generateTest(size = 10) {
+  return shuffle(lessons.map((l) => l.id))
+    .slice(0, size)
+    .map((id) => {
+      const pool = lessonQuestions(id)
+      return pool[Math.floor(Math.random() * pool.length)].key
+    })
 }

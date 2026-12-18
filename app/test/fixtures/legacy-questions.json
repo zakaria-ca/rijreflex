@@ -1,0 +1,354 @@
+[
+ {
+  "key": 0,
+  "topic": 0,
+  "prompt": "Je rijdt rechtdoor op een gelijkwaardig kruispunt. Van rechts komt een fietser uit een smallere straat. Wie gaat eerst?",
+  "choices": [
+   "Jij, want je rijdt rechtdoor",
+   "De fietser",
+   "Jij, want jouw straat is breder"
+  ],
+  "answer": 1
+ },
+ {
+  "key": 1,
+  "topic": 0,
+  "prompt": "Je nadert haaientanden. Op de kruisende weg komt alleen van links een auto aan. Er zijn geen verkeerslichten. Wat doe je?",
+  "choices": [
+   "Ik geef de auto voorrang",
+   "Ik rijd eerst omdat ik van rechts kom",
+   "Ik stop en rijd dan vóór de auto langs"
+  ],
+  "answer": 0
+ },
+ {
+  "key": 2,
+  "topic": 0,
+  "prompt": "Je komt van een onverharde zandweg. Van links nadert een motor op de asfaltweg die je wilt oversteken. Er zijn geen borden of lichten. Wie gaat eerst?",
+  "choices": [
+   "Jij, omdat je van rechts komt",
+   "Degene die het eerst bij de kruising is",
+   "De motorrijder"
+  ],
+  "answer": 2
+ },
+ {
+  "key": 3,
+  "topic": 0,
+  "prompt": "Op een gelijkwaardig kruispunt kruist een tram van links jouw route. Wie gaat voor?",
+  "choices": [
+   "Jij, omdat je van rechts komt",
+   "De tram",
+   "De tram, maar alleen als hij belt"
+  ],
+  "answer": 1
+ },
+ {
+  "key": 4,
+  "topic": 1,
+  "prompt": "Je slaat rechtsaf. Op de stoep naast je loopt iemand rechtdoor over de zijstraat. Er ligt geen zebrapad. Wie gaat eerst?",
+  "choices": [
+   "De voetganger",
+   "Jij, omdat er geen zebrapad is",
+   "Jij, omdat je richting aangeeft"
+  ],
+  "answer": 0
+ },
+ {
+  "key": 5,
+  "topic": 1,
+  "prompt": "Je wilt linksaf. Een tegenligger in een auto wil rechtsaf dezelfde straat in. Er zijn geen lichten. Wie gaat eerst?",
+  "choices": [
+   "Jij, want je staat al voorgesorteerd",
+   "Degene die het eerst richting aangaf",
+   "De tegenligger"
+  ],
+  "answer": 2
+ },
+ {
+  "key": 6,
+  "topic": 1,
+  "prompt": "Een wandelaar staat bij een zebrapad zonder verkeerslichten en wil duidelijk oversteken. Moet je diegene nu al voor laten gaan?",
+  "choices": [
+   "Pas zodra er een voet op de rijbaan staat",
+   "Ja, ook vlak voor het oversteken",
+   "Alleen als de wandelaar een teken geeft"
+  ],
+  "answer": 1
+ },
+ {
+  "key": 7,
+  "topic": 1,
+  "prompt": "Je wilt rechtsaf. Op de fietsstrook rechts naast je rijdt een fietser rechtdoor. Je hebt al richting aangegeven. Wat doe je?",
+  "choices": [
+   "Ik sla meteen af",
+   "Ik laat de fietser voorgaan",
+   "Ik stuur naar rechts zodat de fietser wacht"
+  ],
+  "answer": 1
+ },
+ {
+  "key": 8,
+  "topic": 2,
+  "prompt": "Je nadert een rood achthoekig stopbord met een stopstreep. De kruisende weg is leeg en er zijn geen verkeerslichten. Wat moet je doen?",
+  "choices": [
+   "Stapvoets doorrijden",
+   "Alleen stoppen als er verkeer komt",
+   "Volledig stoppen vóór de streep"
+  ],
+  "answer": 2
+ },
+ {
+  "key": 9,
+  "topic": 2,
+  "prompt": "Het verkeerslicht springt op geel. Je kunt ruim op tijd veilig stoppen. Wat doe je?",
+  "choices": [
+   "Ik stop",
+   "Ik rijd door tot het rood wordt",
+   "Ik versnel om nog mee te kunnen"
+  ],
+  "answer": 0
+ },
+ {
+  "key": 10,
+  "topic": 2,
+  "prompt": "Je hebt groen, maar door een file zou je midden op het kruispunt stil komen te staan. Wat doe je?",
+  "choices": [
+   "Ik rijd op tot halverwege",
+   "Ik wacht vóór het kruispunt tot er ruimte is",
+   "Ik rijd door en zet mijn alarmlichten aan"
+  ],
+  "answer": 1
+ },
+ {
+  "key": 11,
+  "topic": 2,
+  "prompt": "Een bevoegde verkeersregelaar geeft jou een stopteken terwijl je verkeerslicht groen is. Wat doe je?",
+  "choices": [
+   "Ik volg het groene licht",
+   "Ik rijd stapvoets verder",
+   "Ik stop op aanwijzing van de verkeersregelaar"
+  ],
+  "answer": 2
+ },
+ {
+  "key": 12,
+  "topic": 3,
+  "prompt": "Je rijdt een erf op. Wat is hier de maximumsnelheid voor je auto?",
+  "choices": [
+   "15 km/u",
+   "20 km/u",
+   "30 km/u"
+  ],
+  "answer": 0
+ },
+ {
+  "key": 13,
+  "topic": 3,
+  "prompt": "Het is twee uur ’s middags. Op de snelweg staat een bord met 100 en daaronder ‘6–19 h’. Er zijn geen andere beperkingen. Hoe hard mag je met je personenauto zonder aanhanger?",
+  "choices": [
+   "130 km/u",
+   "100 km/u",
+   "120 km/u"
+  ],
+  "answer": 1
+ },
+ {
+  "key": 14,
+  "topic": 3,
+  "prompt": "Een vast bord geeft 100 km/u aan. Het matrixbord boven jouw rijstrook toont 70. Welke maximumsnelheid geldt nu?",
+  "choices": [
+   "100 km/u",
+   "85 km/u",
+   "70 km/u"
+  ],
+  "answer": 2
+ },
+ {
+  "key": 15,
+  "topic": 3,
+  "prompt": "Tijdens je reactie leg je 14 meter af. Vanaf het begin van het remmen heb je nog 18 meter nodig om stil te staan. Wat is je totale stopafstand?",
+  "choices": [
+   "32 meter",
+   "18 meter",
+   "14 meter"
+  ],
+  "answer": 0
+ },
+ {
+  "key": 16,
+  "topic": 4,
+  "prompt": "Er is geen file. Je rijdt op een gewone tweestrooks snelweg en wilt een auto op de rechterstrook inhalen. Welke kant kies je?",
+  "choices": [
+   "Rechts over de vluchtstrook",
+   "Links, zodra dat veilig kan",
+   "De kant met de meeste ruimte"
+  ],
+  "answer": 1
+ },
+ {
+  "key": 17,
+  "topic": 4,
+  "prompt": "Je rijdt op de invoegstrook met je richtingaanwijzer aan. Een auto rijdt naast je op de doorgaande rijbaan. Wie moet de ander voor laten gaan?",
+  "choices": [
+   "Jij laat de auto op de doorgaande rijbaan voorgaan",
+   "De ander moet naar links",
+   "De ander moet voor je afremmen"
+  ],
+  "answer": 0
+ },
+ {
+  "key": 18,
+  "topic": 4,
+  "prompt": "Op de rijstrook links van je staat een file. Jouw rijstrook in dezelfde richting rijdt langzaam door. Mag je de file rechts voorbijrijden?",
+  "choices": [
+   "Alleen als links niemand rijdt",
+   "Nee, ik moet achter de laatste auto blijven",
+   "Ja, ik mag een file rechts inhalen"
+  ],
+  "answer": 2
+ },
+ {
+  "key": 19,
+  "topic": 4,
+  "prompt": "Je wilt naar links. In je spiegels lijkt de rijstrook vrij, maar in je dode hoek rijdt een motor. Wat doe je?",
+  "choices": [
+   "Ik begin alvast op te schuiven",
+   "Ik blijf op mijn rijstrook en laat de motor voorgaan",
+   "Ik wissel meteen na het aangeven van richting"
+  ],
+  "answer": 1
+ },
+ {
+  "key": 20,
+  "topic": 5,
+  "prompt": "Je staat aan de kant met draaiende motor. Je wacht drie minuten tot je vriend het huis uit komt. Wat doe je volgens de regels?",
+  "choices": [
+   "Alleen stilstaan omdat de motor draait",
+   "Laden en lossen",
+   "Parkeren"
+  ],
+  "answer": 2
+ },
+ {
+  "key": 21,
+  "topic": 5,
+  "prompt": "Je wilt iemand direct laten uitstappen langs een doorgetrokken gele streep. Mag dat?",
+  "choices": [
+   "Nee, hier mag ik ook niet vrijwillig stilstaan",
+   "Ja, als ik in de auto blijf",
+   "Ja, met de alarmlichten aan"
+  ],
+  "answer": 0
+ },
+ {
+  "key": 22,
+  "topic": 5,
+  "prompt": "Er is een vrije plek op drie meter van een kruispunt. Mag je daar je auto parkeren om boodschappen te doen?",
+  "choices": [
+   "Ja, als ik binnen vijf minuten terug ben",
+   "Nee, ik moet minstens vijf meter afstand houden",
+   "Ja, als ik de zijstraat vrijhoud"
+  ],
+  "answer": 1
+ },
+ {
+  "key": 23,
+  "topic": 5,
+  "prompt": "Je wilt een passagier laten instappen op vier meter ná een zebrapad. Mag je daar vrijwillig stilstaan?",
+  "choices": [
+   "Ja, het verbod geldt alleen vóór het zebrapad",
+   "Ja, bij direct instappen mag het altijd",
+   "Nee, het verbod geldt ook vlak erna"
+  ],
+  "answer": 2
+ },
+ {
+  "key": 24,
+  "topic": 6,
+  "prompt": "Het is donker. Je rijdt met groot licht op een landweg en een fietser komt je tegemoet. Wat doe je?",
+  "choices": [
+   "Ik schakel over op dimlicht",
+   "Ik houd groot licht aan",
+   "Ik schakel over op alleen stadslicht"
+  ],
+  "answer": 0
+ },
+ {
+  "key": 25,
+  "topic": 6,
+  "prompt": "Door zware regen zie je nog maar 40 meter ver. Er is geen mist of sneeuw. Mag het mistachterlicht aan?",
+  "choices": [
+   "Ja, want ik zie minder dan 50 meter",
+   "Ja, zodra ik ook de mistlampen vóór gebruik",
+   "Nee, regen alleen is geen reden"
+  ],
+  "answer": 2
+ },
+ {
+  "key": 26,
+  "topic": 6,
+  "prompt": "Door dichte mist is het zicht nog 35 meter. Mag je het mistachterlicht aanzetten?",
+  "choices": [
+   "Alleen ’s nachts",
+   "Ja, want door mist is het zicht minder dan 50 meter",
+   "Nee, pas bij minder dan 20 meter zicht"
+  ],
+  "answer": 1
+ },
+ {
+  "key": 27,
+  "topic": 6,
+  "prompt": "Je volgt ’s nachts een auto op korte afstand. Welk licht gebruik je bij helder weer?",
+  "choices": [
+   "Dimlicht",
+   "Groot licht",
+   "Alleen dagrijlicht"
+  ],
+  "answer": 0
+ },
+ {
+  "key": 28,
+  "topic": 7,
+  "prompt": "Je brengt een volwassen vriend een paar straten verder. Hij zit achterin en heeft een gordel beschikbaar. Moet hij die om?",
+  "choices": [
+   "Alleen buiten de bebouwde kom",
+   "Ja, ook op deze korte rit",
+   "Alleen als er voorin iemand zit"
+  ],
+  "answer": 1
+ },
+ {
+  "key": 29,
+  "topic": 7,
+  "prompt": "Je brengt dagelijks je eigen kind van zes jaar en 1,20 meter lang naar school. Wat gebruik je in je personenauto?",
+  "choices": [
+   "Alleen de gewone gordel",
+   "Een kussen van de bank met de gewone gordel",
+   "Een passend, goedgekeurd kinderzitje"
+  ],
+  "answer": 2
+ },
+ {
+  "key": 30,
+  "topic": 7,
+  "prompt": "Je zet een achterwaarts gericht babyzitje op de passagiersstoel voorin. Wat moet je controleren vóór vertrek?",
+  "choices": [
+   "Of de voorairbag aan die kant uit staat",
+   "Of de voorairbag aan die kant aan staat",
+   "Of de achterbank leeg is"
+  ],
+  "answer": 0
+ },
+ {
+  "key": 31,
+  "topic": 7,
+  "prompt": "Je rijdt stapvoets in de file. Mag je je telefoon even vasthouden om op de kaart te kijken?",
+  "choices": [
+   "Ja, zolang ik langzamer dan 10 km/u rijd",
+   "Nee, ook stapvoets ben ik aan het rijden",
+   "Ja, zolang ik geen bericht typ"
+  ],
+  "answer": 1
+ }
+]

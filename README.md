@@ -2,7 +2,16 @@
 
 **[Oefen gratis voor je autotheorie](https://zakaria-ca.github.io/rijreflex/)**
 
-Kies **Start gratis proefles**. Je hoeft niets te installeren. De acht lessen bevatten 32 oefenvragen voor het Nederlandse autorijbewijs B. Na elke vraag krijg je uitleg. Je kunt ook een toets met tien vragen maken of je fouten opnieuw oefenen.
+Kies **Start gratis proefles**. Je hoeft niets te installeren. Er zijn 26 lessen in zes modules met samen 208 oefenvragen voor het Nederlandse autorijbewijs B. Na elke vraag krijg je uitleg. Je kunt ook een toets met tien vragen maken, je fouten opnieuw oefenen, een kijktraining met bewegende verkeerssituaties doen en een oefenexamen maken met dezelfde opzet als het CBR-examen: 50 vragen, 30 minuten en 44 goed om te slagen.
+
+## Zo leer je
+
+- **Voorspel eerst.** Elke les begint met één vraag, nog vóór de uitleg. Ook een foute gok helpt je de uitleg beter te onthouden.
+- **Zeker of twijfel.** Na elk antwoord zeg je hoe zeker je bent. Een fout die je zeker wist, is een blinde vlek. Die oefen je extra.
+- **Gespreid herhalen.** Vragen komen terug na 1, 3, 7 en 14 dagen. Na een fout begin je weer bij één dag.
+- **Kijktraining.** Een verkeerssituatie bevriest op het spannendste moment en jij voorspelt wat er gebeurt.
+
+Op de pagina **Zo leer je** in de site staat waarom dit werkt, met het onderzoek erachter.
 
 ## Verder leren
 

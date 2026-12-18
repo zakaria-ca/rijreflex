@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { Header, Home, Footer } from './Home'
 import { Dialog, Policy } from './StaticForms'
 import { School } from './School'
+import { anchor } from './lessons'
 import { day } from './practice'
 import { useGuest } from './guest'
 import './main.css'
@@ -23,6 +24,8 @@ const labels = {
   weekcheck: 'Weekcheck',
   examen: 'Oefenexamen',
   borden: 'Verkeersborden',
+  kijktraining: 'Kijktraining',
+  methode: 'Zo leer je met Rijreflex',
 }
 function App() {
   const [route, go] = useState(page)
@@ -45,7 +48,8 @@ function App() {
   }, [])
   useEffect(() => {
     const timer = requestAnimationFrame(() => {
-      if (['vragen', 'pakketten'].includes(route)) document.getElementById(route)?.scrollIntoView()
+      const target = anchor(route) && document.getElementById(anchor(route))
+      if (target) target.scrollIntoView()
       else window.scrollTo(0, 0)
     })
     document.title = (labels[route.split('/')[0]] || 'Autotheorie') + ' | Rijreflex'

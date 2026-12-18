@@ -1,6 +1,6 @@
 import { safeProgress } from './progress.js'
 import { lessons } from './lessons.js'
-import { questions } from './practice.js'
+import { byKey } from './practice.js'
 
 const same = (left, right) => JSON.stringify(left) === JSON.stringify(right)
 const lessonFields = ['scores', 'drafts', 'attempts']
@@ -20,8 +20,15 @@ function extendsAttempt(local, remote, n) {
 // revive an older draft by copying it over a completed lesson on another device.
 export function mergeProgress(base, local, remote, blocked = new Set()) {
   const merged = { ...remote }
-  for (const field of ['test', 'week']) {
+  for (const field of ['test', 'week', 'exam']) {
     if (local[field] !== base[field]) merged[field] = local[field]
+  }
+  // Tellers tellen op: neem de stand van de ander plus wat hier sinds de basis bijkwam.
+  if (!same(local.conf, base.conf)) {
+    const add = (list, i) => (Array.isArray(list) ? list[i] : 0)
+    merged.conf = [0, 1, 2, 3].map((i) =>
+      Math.max(0, add(remote.conf, i) + add(local.conf, i) - add(base.conf, i)),
+    )
   }
   if (local.started != null) merged.started = Math.min(local.started, remote.started ?? local.started)
   for (let n = 0; n < lessons.length; n++) {
@@ -41,7 +48,7 @@ export function mergeProgress(base, local, remote, blocked = new Set()) {
     merged.lastLesson = local.lastLesson
   merged.cards = { ...remote.cards }
   for (const [key, card] of Object.entries(local.cards)) {
-    if (same(base.cards[key], card) || blocked.has(questions[key]?.topic)) continue
+    if (same(base.cards[key], card) || blocked.has(byKey.get(+key)?.topic)) continue
     merged.cards[key] = card
   }
   return merged

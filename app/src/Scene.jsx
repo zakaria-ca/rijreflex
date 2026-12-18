@@ -1,9 +1,13 @@
 import React from 'react'
 
-const navy = '#10184d'
-const orange = '#ff8942'
-const blue = '#62d8ff'
-const asphalt = '#5d667e'
+// Kleuren van de verkeerstekeningen. Jij rijdt altijd in de blauwe auto.
+export const ink = '#14213d'
+export const mine = '#1f5eff'
+export const other = '#ffb020'
+export const asphalt = '#5d667e'
+const navy = ink
+const orange = mine
+const blue = other
 
 // Routes in the picture only indicate direction. The green ring is feedback.
 const scenes = [
@@ -21,8 +25,8 @@ const scenes = [
   },
   {
     label:
-      'Je nadert haaientanden en rijdt naar boven. Van links komt een blauwe auto die rechtdoor rijdt.',
-    other: 'de blauwe auto',
+      'Je nadert haaientanden en rijdt naar boven. Van links komt een gele auto die rechtdoor rijdt.',
+    other: 'de gele auto',
     x: 138,
     y: 146,
     rotation: 90,
@@ -44,7 +48,7 @@ const scenes = [
   },
   {
     label:
-      'Je rijdt naar boven en slaat linksaf. Een blauwe auto komt je tegemoet en slaat rechtsaf dezelfde straat in.',
+      'Je rijdt naar boven en slaat linksaf. Een gele auto komt je tegemoet en slaat rechtsaf dezelfde straat in.',
     other: 'de tegenligger',
     x: 252,
     y: 48,
@@ -56,7 +60,7 @@ const scenes = [
   },
 ]
 
-function Tree({ x, y, size, light }) {
+export function Tree({ x, y, size, light }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${size})`}>
       <circle cx="4" cy="8" r="22" fill="#287766" opacity=".22" />
@@ -74,7 +78,7 @@ function Tree({ x, y, size, light }) {
   )
 }
 
-function Crossing({ center, width, priority }) {
+export function Crossing({ center, width, priority }) {
   const edges = [center - width / 2, center + width / 2]
   return (
     <>
@@ -122,9 +126,11 @@ function Crossing({ center, width, priority }) {
   )
 }
 
-function Car({ x, y, rotation = 0, color }) {
+// door: hoek van het bestuurdersportier in graden (0 is dicht). person: er zit iemand achter het stuur.
+export function Car({ x, y, rotation = 0, color, brake = false, door = 0, person = false }) {
   return (
     <g transform={`translate(${x} ${y}) rotate(${rotation})`}>
+      {brake && <ellipse cy="38" rx="19" ry="10" fill="#ff2d2d" opacity=".42" />}
       <rect x="-15" y="-29" width="36" height="68" rx="11" fill={navy} opacity=".35" />
       <rect
         x="-17"
@@ -143,12 +149,32 @@ function Car({ x, y, rotation = 0, color }) {
       <path d="M-14 3H-10 M10 3H14" stroke={color} strokeWidth="1.8" />
       <path d="M-15 -13H-20M15 -13H20" stroke={navy} strokeWidth="4" strokeLinecap="round" />
       <path d="M-12 -29L-8 -31 M12 -29L8 -31" stroke="#fffbe0" strokeWidth="4" strokeLinecap="round" />
-      <path d="M-12 30L-8 31M12 30L8 31" stroke="#e45145" strokeWidth="4" strokeLinecap="round" />
+      <path
+        d="M-12 30L-8 31M12 30L8 31"
+        stroke={brake ? '#ff2d2d' : '#e45145'}
+        strokeWidth={brake ? 6 : 4}
+        strokeLinecap="round"
+      />
+      {person && <circle cx="-5" cy="-16" r="5.5" fill="#ffb584" stroke={navy} strokeWidth="1.5" />}
+      {door > 1 && (
+        <g transform={`translate(-17 -13) rotate(${door})`}>
+          <rect
+            x="-4"
+            y="0"
+            width="7"
+            height="28"
+            rx="3.5"
+            fill="#e8ecf4"
+            stroke={navy}
+            strokeWidth="2"
+          />
+        </g>
+      )}
     </g>
   )
 }
 
-function Cyclist() {
+export function Cyclist() {
   return (
     <>
       <g strokeLinecap="round" fill="none">
@@ -162,7 +188,7 @@ function Cyclist() {
   )
 }
 
-function Walker() {
+export function Walker() {
   return (
     <>
       <g stroke={navy} strokeLinecap="round" strokeWidth="7">
@@ -175,7 +201,7 @@ function Walker() {
   )
 }
 
-function Arrow({ path, tip, color }) {
+export function Arrow({ path, tip, color }) {
   const [x, y, angle] = tip
   return (
     <g stroke={navy} strokeLinejoin="round" strokeLinecap="round">
@@ -192,22 +218,23 @@ function Arrow({ path, tip, color }) {
 }
 
 // Labels stay readable when the drawing is scaled down to a phone screen.
-function Caption({ x, y, text, width, pointer }) {
-  const tip = { right: 'M-2 -9L10 0L-2 9Z', left: 'M2 -9L-10 0L2 9Z', down: 'M-9 -2L0 8L9 -2Z' }
+// pointer: kant van het puntje. at: waar het puntje zit bij 'down' en 'up' (standaard in het midden).
+export function Caption({ x, y, text, width, pointer, at = width / 2 }) {
+  const tip = {
+    right: 'M-2 -9L10 0L-2 9Z',
+    left: 'M2 -9L-10 0L2 9Z',
+    down: 'M-9 -2L0 8L9 -2Z',
+    up: 'M-9 2L0 -8L9 2Z',
+  }
+  const place = {
+    down: `translate(${at} 18)`,
+    up: `translate(${at} -18)`,
+    right: `translate(${width} 0)`,
+  }
   return (
     <g transform={`translate(${x} ${y})`}>
-      <rect y="-18" width={width} height="36" fill={navy} rx="15" />
-      <path
-        d={tip[pointer]}
-        transform={
-          pointer === 'down'
-            ? `translate(${width / 2} 18)`
-            : pointer === 'right'
-              ? `translate(${width} 0)`
-              : undefined
-        }
-        fill={navy}
-      />
+      <rect y="-18" width={width} height="36" fill={navy} rx="18" />
+      <path d={tip[pointer]} transform={place[pointer]} fill={navy} />
       <text
         x={width / 2}
         y="7.5"

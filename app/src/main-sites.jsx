@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Header, Home, Footer } from './Home'
 import { AccountPage, Dialog, Policy } from './SitesForms'
 import { School } from './School'
+import { anchor, lessonFromRoute } from './lessons'
 import { day, initial } from './practice.js'
 import { safeProgress } from './progress.js'
 import { cleanProgress } from './backup.js'
@@ -37,6 +38,8 @@ const titles = {
   weekcheck: 'Weekcheck',
   examen: 'Oefenexamen',
   borden: 'Verkeersborden',
+  kijktraining: 'Kijktraining',
+  methode: 'Zo leer je met Rijreflex',
   contact: 'Contact',
   wachtlijst: 'Wachtlijst',
 }
@@ -85,7 +88,7 @@ function App() {
         onMerge(latest, blocked) {
           if (sync.current !== account) return
           set(latest)
-          if (blocked.some((n) => page() === 'les/' + (n + 1))) {
+          if (blocked.includes(lessonFromRoute(page()))) {
             refresh()
             window.scrollTo(0, 0)
           }
@@ -187,7 +190,8 @@ function App() {
   useEffect(() => {
     document.title = (titles[route.split('/')[0]] || 'Autotheorie') + ' | Rijreflex'
     const frame = requestAnimationFrame(() => {
-      if (['vragen', 'pakketten'].includes(route)) document.getElementById(route)?.scrollIntoView()
+      const target = anchor(route) && document.getElementById(anchor(route))
+      if (target) target.scrollIntoView()
       else window.scrollTo(0, 0)
     })
     return () => cancelAnimationFrame(frame)

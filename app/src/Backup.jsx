@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 import { backupText, restoreText } from './backup.js'
+import { lessons } from './lessons'
 
 export function CopyResults({ progress, onImport }) {
   const [candidate, select] = useState(null)
@@ -92,8 +93,8 @@ export function CopyResults({ progress, onImport }) {
           {candidate && (
             <>
               <p>
-                {Object.keys(candidate.scores).length} van 8 lessen afgerond. We voegen alleen
-                ontbrekende resultaten toe.
+                {Object.keys(candidate.scores).filter((id) => lessons[id]).length} van {lessons.length}{' '}
+                lessen afgerond. We voegen alleen ontbrekende resultaten toe.
               </p>
               <button className="btn" onClick={apply} disabled={working}>
                 {working ? 'Even geduld…' : 'Voortgang overnemen'}

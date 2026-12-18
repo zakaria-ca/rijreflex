@@ -68,6 +68,17 @@ export const signGroups = [
         text: 'De aangegeven snelheid geldt niet meer. Vanaf hier geldt weer de algemene maximumsnelheid voor deze weg.',
       },
       {
+        art: 'zone30',
+        name: 'Zone 30',
+        text: 'In het hele gebied achter dit bord geldt 30 km/u, op alle wegen. Dat blijft zo tot je het bord ‘einde zone’ passeert.',
+      },
+      {
+        art: 'noOvertaking',
+        code: 'F1',
+        name: 'Inhaalverbod',
+        text: 'Motorvoertuigen mogen elkaar hier niet inhalen. Het verbod geldt tot het bord dat het einde ervan aangeeft.',
+      },
+      {
         art: 'noParking',
         code: 'E1',
         name: 'Parkeerverbod',
@@ -98,6 +109,12 @@ export const signGroups = [
         name: 'Verplichte rijrichting',
         text: 'Je moet de richting van de pijl volgen. Hier is dat rechtdoor.',
       },
+      {
+        art: 'roundabout',
+        code: 'D1',
+        name: 'Rotonde',
+        text: 'Hier is een rotonde. Rijd rond in de richting van de pijlen. Haaientanden en borden bepalen wie er voorrang heeft.',
+      },
     ],
   },
   {
@@ -127,6 +144,12 @@ export const signGroups = [
         code: 'E4',
         name: 'Parkeergelegenheid',
         text: 'Hier mag je parkeren. Een onderbord kan regels geven, zoals tijden of een parkeerschijf.',
+      },
+      {
+        art: 'motorway',
+        code: 'G1',
+        name: 'Autosnelweg',
+        text: 'Hier begint een autosnelweg. Alleen motorvoertuigen die harder dan 60 km/u kunnen en mogen rijden, mogen erop.',
       },
       {
         art: 'deadEnd',

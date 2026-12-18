@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { Eye, EyeOff, X } from 'lucide-react'
+import { lessonHref, order } from './lessons'
 export async function api(endpoint, data) {
   let res, result
   try {
@@ -304,16 +305,16 @@ export function Dialog({ type, close, signout, code, save, email, reconnect }) {
             <h2 id="modalTitle">Zo werkt Rijreflex</h2>
             {[
               [
-                'Kies een les',
-                'Lees drie korte stukken over één verkeerssituatie. Leg de regel daarna hardop uit in je eigen woorden.',
+                'Voorspel en leer',
+                'Elke les begint met één vraag: voorspel wat goed is. Lees daarna de korte uitleg en zeg de regel in je eigen woorden.',
               ],
               [
-                'Probeer het zelf',
-                'Beantwoord vier vragen. Je krijgt direct uitleg, ook als je antwoord goed is.',
+                'Oefen met zekerheid',
+                'Beantwoord acht vragen en zeg bij elke vraag of je het zeker weet. Een fout die je zeker wist, is een blinde vlek. Die oefen je extra.',
               ],
               [
-                'Kom morgen terug',
-                'In Mijn voortgang staan je herhalingen. Na een week krijg je acht nieuwe situaties in de weekcheck.',
+                'Herhaal en train je blik',
+                'Vragen komen terug na 1, 3, 7 en 14 dagen. Met de kijktraining en het oefenexamen test je jezelf zoals bij het CBR.',
               ],
             ].map(([title, text], i) => (
               <div className="step" key={title}>
@@ -326,7 +327,7 @@ export function Dialog({ type, close, signout, code, save, email, reconnect }) {
                 </div>
               </div>
             ))}
-            <a className="btn" href="#les/1" onClick={close}>
+            <a className="btn" href={lessonHref(order[0])} onClick={close}>
               Start gratis proefles
             </a>
           </>

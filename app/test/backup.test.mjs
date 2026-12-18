@@ -40,7 +40,36 @@ test('onbekende, onleesbare, lege en ongeldige kopieën wijzigen niets', () => {
     JSON.stringify({ format: 'rijreflex-1', progress: { ...guest, drafts: { 0: [false, 1] } } }),
   ])
     assert.throws(() => restoreText(data))
-  assert.throws(() => cleanProgress({ ...guest, scores: { 8: 3 } }))
+  assert.throws(() => cleanProgress({ ...guest, scores: { 26: 3 } }))
+  assert.throws(() => cleanProgress({ ...guest, scores: { 0: 9 } }))
+  assert.throws(() => cleanProgress({ ...guest, cards: { 0: { level: 1, due: 41, b: 2 } } }))
+  assert.throws(() => cleanProgress({ ...guest, conf: [1, 2, 3] }))
+  assert.throws(() => cleanProgress({ ...guest, exam: 51 }))
+})
+test('een kopie bewaart blinde vlekken, zekerheid en het oefenexamen', () => {
+  const data = { ...guest, cards: { 0: { level: 1, due: 41, b: 1 } }, conf: [5, 1, 2, 0], exam: 46 }
+  const copy = restoreText(backupText(data))
+  assert.deepEqual(copy.cards[0], { level: 1, due: 41, b: 1 })
+  assert.deepEqual(copy.conf, [5, 1, 2, 0])
+  assert.equal(copy.exam, 46)
+  const merged = importProgress({ ...guest, scores: { 0: 6 } }, copy)
+  assert.equal(merged.exam, 46)
+  assert.deepEqual(merged.conf, [5, 1, 2, 0])
+})
+test('een kopie uit de eerste versie wordt omgerekend naar de nieuwe lessen', () => {
+  const old = {
+    scores: { 0: 4, 3: 3 },
+    cards: { 5: { level: 2, due: 50 } },
+    started: 40,
+    test: 7,
+    week: null,
+    lastLesson: 3,
+  }
+  const copy = restoreText(JSON.stringify({ format: 'rijreflex-1', progress: old }))
+  assert.equal(copy.v, 2)
+  assert.deepEqual(copy.scores, { 0: 8, 3: 6 })
+  assert.deepEqual(copy.cards, old.cards)
+  assert.equal(copy.test, 7)
 })
 test('import behoudt de resultaten, concepten en herhaaltermijnen van het account', () => {
   const existing = { ...guest, scores: { 0: 4 }, drafts: { 1: [true] }, attempts: { 0: 1 }, test: 8 }

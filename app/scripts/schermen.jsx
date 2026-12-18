@@ -6,6 +6,7 @@ import { AccountPage, Policy } from '../src/SitesForms'
 import { Account as LocalAccount, Dialog as LocalDialog } from '../src/Forms'
 import { Dialog as PracticeDialog } from '../src/StaticForms'
 import { initial } from '../src/practice.js'
+import { lessons, modules } from '../src/lessons.js'
 import { pages, hosted } from '../src/edition.js'
 
 const render = renderToStaticMarkup
@@ -45,23 +46,42 @@ assert.match(photos[0], /alt="[^"]+achter het stuur[^"]+"/)
 assert.match(photos[0], /fetchPriority="high"/i)
 assert.doesNotMatch(start, /collage|borden\.webp|kust\.webp/)
 assert.doesNotMatch(start, /class="(rays|smiley|trail|spark|learner)"/)
+// Lespagina's mogen alleen tekeningen hebben die bij de vraag horen (in .media), geen losse pictogrammen.
+const count = (html, pattern) => (html.match(pattern) || []).length
 for (const route of [
   'lessen',
+  'lessen/gevaar',
   'mijn',
   'oefentoets',
   'herhalen',
   'weekcheck',
+  'kijktraining',
+  'methode',
   ...Array.from({ length: 8 }, (_, i) => 'les/' + (i + 1)),
+  ...lessons.map((l) => 'les/' + l.slug),
 ]) {
   const screen = render(<School {...base} route={route} />)
   assert.match(screen, /<h1/)
-  assert.doesNotMatch(screen, /Pagina niet gevonden|undefined|<svg\b/)
+  assert.doesNotMatch(screen, /Pagina niet gevonden|undefined|NaN|class="lucide/)
+  assert.equal(count(screen, /<svg\b/g), count(screen, /class="media/g), route)
+  if (route.startsWith('les/')) {
+    assert.match(screen, /Voorspel eerst/)
+    assert.match(screen, /<h2 id="onthoud">Onthoud<\/h2>/)
+    assert.match(screen, /Start de 8 vragen/)
+  }
   if (route === 'mijn') {
     assert.match(screen, /Je oefent als gast/)
+    assert.match(screen, /Blinde vlekken/)
     if (hosted || pages) assert.match(screen, /Kopie openen/)
     if (hosted) assert.match(screen, /Inloggen/)
   }
 }
+const all = render(<School {...base} route="lessen" />)
+assert.equal(count(all, /class="topic"/g), lessons.length)
+assert.equal(count(all, /class="module tone/g), modules.length)
+assert.equal(count(render(<School {...base} route="methode" />), /<li class="tone/g), 6)
+assert.match(render(<School {...base} route="kijktraining" />), /Start de kijktraining/)
+assert.equal(count(home, /class="moduleCard tone/g), modules.length)
 // Nieuwe pagina's: oefenexamen en verkeersborden.
 const exam = render(<School {...base} route="examen" />)
 assert.match(exam, /<h1[^>]*>Oefen zoals op het examen/)

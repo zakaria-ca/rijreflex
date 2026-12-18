@@ -2,29 +2,39 @@
 @import '@fontsource-variable/plus-jakarta-sans';
 
 :root {
-  --ink: #0f1b2d;
-  --secondary: #47566b;
-  --accent: #1746a2;
-  --blue-950: #0a1a33;
-  --blue-900: #0f2a52;
-  --blue-700: #1746a2;
-  --blue-600: #1d5bd6;
-  --blue-100: #dce8ff;
-  --ice: #f1f6ff;
-  --green-700: #0b6b45;
-  --green-600: #0e7c50;
-  --green-500: #16a36a;
-  --green-100: #d3f3e2;
-  --sand: #f5f7fb;
-  --wash: #f5f7fb;
-  --line: #d9e0ea;
-  --shadow: 0 1px 2px #0f1b2d0f, 0 2px 8px #0f1b2d0d;
-  --r-s: 6px;
-  --r-m: 10px;
-  --r-l: 14px;
+  /* Warme, bolde kleuren en heel ronde hoeken. */
+  --ink: #171a23;
+  --secondary: #4e5463;
+  --accent: #1747d1;
+  --blue-950: #0e1f5c;
+  --blue-900: #1239a8;
+  --blue-700: #1747d1;
+  --blue-600: #1f5eff;
+  --blue-100: #dbe6ff;
+  --ice: #eaf0ff;
+  --green-700: #066638;
+  --green-600: #087a45;
+  --green-500: #16b364;
+  --green-100: #d6f5e3;
+  --amber: #ffb020;
+  --warm: #fff1dc;
+  --warm-ink: #8a4b00;
+  --rose: #ffe9e6;
+  --rose-ink: #a1201c;
+  --lilac: #efeaff;
+  --lilac-ink: #4b3bb5;
+  --sand: #fbf8f3;
+  --wash: #f4efe7;
+  --line: #e6dfd3;
+  --shadow: 0 1px 2px #171a230d, 0 6px 22px #171a230d;
+  --lift: 0 2px 4px #171a2310, 0 16px 36px #171a2318;
+  --r-s: 14px;
+  --r-m: 20px;
+  --r-l: 28px;
+  --r-xl: 40px;
   --body: 'DM Sans Variable', system-ui, sans-serif;
   --display: 'Plus Jakarta Sans Variable', var(--body);
-  --mint: #effbf5;
+  --mint: #e3f8ec;
   background: var(--sand);
   color: var(--ink);
   font: 100%/1.6 var(--body);
@@ -306,7 +316,7 @@ nav button[aria-expanded='true'] svg {
   content: '';
   width: 0.5rem;
   height: 0.5rem;
-  border-radius: 2px;
+  border-radius: 50%;
   background: currentColor;
 }
 .category span {
@@ -470,7 +480,7 @@ nav button[aria-expanded='true'] svg {
 .bar {
   display: block;
   height: 6px;
-  border-radius: 3px;
+  border-radius: 999px;
   background: var(--wash);
   overflow: hidden;
   margin-top: 0.4rem;
@@ -486,7 +496,7 @@ nav button[aria-expanded='true'] svg {
   font-weight: 650;
   line-height: 1;
   padding: 0.35rem 0.55rem;
-  border-radius: 4px;
+  border-radius: 999px;
   background: var(--wash);
   color: var(--secondary);
 }
@@ -584,7 +594,7 @@ ol.steps {
   font-size: 0.78rem;
   line-height: 1;
   padding: 0.4rem 0.6rem;
-  border-radius: 4px;
+  border-radius: 999px;
   background: var(--green-100);
   color: var(--green-700);
 }
@@ -625,7 +635,7 @@ ol.steps {
   width: 1.15rem;
   height: 1.15rem;
   margin-top: 0.22rem;
-  border-radius: 4px;
+  border-radius: 8px;
   background: var(--green-100)
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%230b6b45' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
     center/80% no-repeat;

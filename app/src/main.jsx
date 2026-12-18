@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Header, Home, Footer } from './Home'
 import { Account, Dialog, Policy, api } from './Forms'
 import { School } from './School'
+import { anchor, lessonFromRoute } from './lessons'
 import { day } from './practice'
 import { safeProgress } from './progress'
 import { useGuest } from './guest'
@@ -28,6 +29,8 @@ const labels = {
   weekcheck: 'Weekcheck',
   examen: 'Oefenexamen',
   borden: 'Verkeersborden',
+  kijktraining: 'Kijktraining',
+  methode: 'Zo leer je met Rijreflex',
 }
 function App() {
   const [route, go] = useState(page)
@@ -84,7 +87,8 @@ function App() {
   }, [])
   useEffect(() => {
     const timer = requestAnimationFrame(() => {
-      if (['vragen', 'pakketten'].includes(route)) document.getElementById(route)?.scrollIntoView()
+      const target = anchor(route) && document.getElementById(anchor(route))
+      if (target) target.scrollIntoView()
       else window.scrollTo(0, 0)
     })
     document.title = (labels[route.split('/')[0]] || 'Autotheorie') + ' | Rijreflex'
@@ -99,7 +103,7 @@ function App() {
       onMerge(updated, blocked) {
         if (sync.current !== account) return
         set(updated)
-        if (blocked.some((n) => page() === 'les/' + (n + 1))) {
+        if (blocked.includes(lessonFromRoute(page()))) {
           resetSession((x) => x + 1)
           window.scrollTo(0, 0)
         }

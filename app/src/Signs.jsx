@@ -1,3 +1,4 @@
+import { lessonHref } from './lessons.js'
 import { signGroups } from './signs'
 
 const red = '#d0201a'
@@ -28,6 +29,39 @@ const square = (children) => (
     {children}
   </>
 )
+
+// Een auto van achteren gezien, voor het inhaalverbod.
+const backCar = (x, fill) => (
+  <g fill={fill}>
+    <path d={`M${x + 4} 47L${x + 8} 35H${x + 20}L${x + 24} 47Z`} />
+    <path d={`M${x + 8} 45L${x + 10.5} 38H${x + 17.5}L${x + 20} 45Z`} fill="#fff" />
+    <rect x={x} y="46" width="28" height="17" rx="4" />
+    <rect x={x + 1} y="60" width="6" height="9" rx="2" />
+    <rect x={x + 21} y="60" width="6" height="9" rx="2" />
+  </g>
+)
+
+// Drie pijlen tegen de klok in, zoals op het rotondebord.
+const roundArrows = [0, 120, 240].map((turn) => {
+  const r = 24
+  const point = (deg) => {
+    const a = (deg * Math.PI) / 180
+    return [50 + r * Math.sin(a), 50 - r * Math.cos(a)]
+  }
+  const [sx, sy] = point(turn + 100)
+  const [ex, ey] = point(turn + 34)
+  const a = ((turn + 34) * Math.PI) / 180
+  const d = [-Math.cos(a), -Math.sin(a)]
+  const n = [Math.sin(a), -Math.cos(a)]
+  const tip = [ex + d[0] * 13, ey + d[1] * 13]
+  const b1 = [ex + n[0] * 10, ey + n[1] * 10]
+  const b2 = [ex - n[0] * 10, ey - n[1] * 10]
+  const f = (v) => v.toFixed(1)
+  return {
+    arc: `M${f(sx)} ${f(sy)}A${r} ${r} 0 0 0 ${f(ex)} ${f(ey)}`,
+    head: `M${f(tip[0])} ${f(tip[1])}L${f(b1[0])} ${f(b1[1])}L${f(b2[0])} ${f(b2[1])}Z`,
+  }
+})
 
 const art = {
   priorityRoad: (
@@ -103,6 +137,40 @@ const art = {
       <path d="M22 78L78 22M28 84L84 28M16 72L72 16" stroke="#777" strokeWidth="3" />
     </>
   ),
+  noOvertaking: ring(
+    <>
+      {backCar(20, red)}
+      {backCar(52, black)}
+    </>,
+  ),
+  zone30: (
+    <>
+      <rect x="12" y="3" width="76" height="94" rx="7" fill="#fff" stroke="#999" strokeWidth="1.5" />
+      <text
+        x="50"
+        y="24"
+        textAnchor="middle"
+        fontSize="17"
+        fontWeight="800"
+        fill={black}
+        fontFamily="Arial, sans-serif"
+      >
+        ZONE
+      </text>
+      <circle cx="50" cy="61" r="27" fill="#fff" stroke={red} strokeWidth="8" />
+      <text
+        x="50"
+        y="71"
+        textAnchor="middle"
+        fontSize="27"
+        fontWeight="800"
+        fill={black}
+        fontFamily="Arial, sans-serif"
+      >
+        30
+      </text>
+    </>
+  ),
   noParking: ring(<path d="M21 21L79 79" stroke={red} strokeWidth="10" />, blue),
   noStopping: ring(<path d="M21 21L79 79M79 21L21 79" stroke={red} strokeWidth="10" />, blue),
   keepRight: disc(
@@ -124,6 +192,24 @@ const art = {
       strokeLinecap="round"
       strokeLinejoin="round"
     />,
+  ),
+  roundabout: disc(
+    <>
+      {roundArrows.map((a) => (
+        <g key={a.arc}>
+          <path d={a.arc} stroke="#fff" strokeWidth="8" fill="none" />
+          <path d={a.head} fill="#fff" />
+        </g>
+      ))}
+    </>,
+  ),
+  motorway: square(
+    <>
+      <path d="M16 28Q50 18 84 28V37Q50 27 16 37Z" fill="#fff" />
+      <path d="M21 37V48M79 37V48" stroke="#fff" strokeWidth="5" />
+      <path d="M20 88L44 44H48L40 88Z" fill="#fff" />
+      <path d="M80 88L56 44H52L60 88Z" fill="#fff" />
+    </>,
   ),
   danger: triangle(
     <>
@@ -158,6 +244,33 @@ const art = {
       <rect x="26" y="22" width="48" height="14" fill={red} />
     </>,
   ),
+}
+
+// Wat je op het bord ziet, zonder de betekenis te verklappen. Voor schermlezers bij oefenvragen.
+export const signLook = {
+  priorityRoad: 'Vierkant bord op een punt, wit met een geel vlak in het midden.',
+  priorityEnd: 'Wit bord op een punt met een geel vlak, doorgestreept met zwarte strepen.',
+  priorityCross:
+    'Driehoekig bord met een rode rand en de punt naar boven. Daarin een dikke zwarte staande streep met een dunne dwarsstreep.',
+  yield: 'Driehoekig bord met een rode rand en de punt naar beneden.',
+  stop: 'Rood achthoekig bord met het woord STOP.',
+  closed: 'Rond wit bord met een rode rand, verder leeg.',
+  noEntry: 'Rond rood bord met een witte liggende balk.',
+  speed50: 'Rond wit bord met een rode rand en het getal 50.',
+  speedEnd: 'Rond wit bord met een grijs getal 50, doorgestreept met grijze strepen.',
+  noParking: 'Rond blauw bord met een rode rand en één rode schuine streep.',
+  noStopping: 'Rond blauw bord met een rode rand en een rood kruis.',
+  keepRight: 'Rond blauw bord met een witte pijl schuin naar rechtsonder.',
+  ahead: 'Rond blauw bord met een witte pijl recht omhoog.',
+  roundabout: 'Rond blauw bord met drie witte pijlen in een cirkel, tegen de klok in.',
+  danger: 'Driehoekig bord met een rode rand en een zwart uitroepteken.',
+  lights: 'Driehoekig bord met een rode rand en een verkeerslicht.',
+  parking: 'Vierkant blauw bord met een witte letter P.',
+  deadEnd: 'Vierkant blauw bord met een witte staande streep met een rode dwarsbalk erop.',
+  noOvertaking: 'Rond wit bord met een rode rand. Daarin een rode auto links en een zwarte auto rechts.',
+  zone30:
+    'Rechthoekig wit bord met het woord ZONE. Daaronder een rond bord met een rode rand en het getal 30.',
+  motorway: 'Vierkant blauw bord met een witte brug over een weg met twee rijbanen.',
 }
 
 export function Sign({ name, size = 88 }) {
@@ -205,9 +318,9 @@ export function Signs() {
       <div className="box dark cta">
         <div>
           <h2>Test of je het onthoudt</h2>
-          <p>Oefen met vragen over voorrang, borden en snelheid.</p>
+          <p>In de les over verkeersborden oefen je met vragen waarin je het bord zelf ziet.</p>
         </div>
-        <a className="btn" href="#les/3">
+        <a className="btn" href={lessonHref(11)}>
           Naar de les verkeersborden
         </a>
       </div>
