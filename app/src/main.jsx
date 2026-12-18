@@ -26,6 +26,8 @@ const labels = {
   voorwaarden: 'Voorwaarden',
   herhalen: 'Slim herhalen',
   weekcheck: 'Weekcheck',
+  examen: 'Oefenexamen',
+  borden: 'Verkeersborden',
 }
 function App() {
   const [route, go] = useState(page)

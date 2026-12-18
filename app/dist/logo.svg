@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="1.5 2 40 40">
   <title>Rijreflex</title>
   <style>@media (prefers-color-scheme: dark) { path:first-of-type { fill: #fff } }</style>
-  <path fill="#14233b" d="M3 12V3H25C34 3 40 8 40 16C40 22.4 36.1 26.7 30.3 28.3L40.1 41H28.4L16.3 25.1C18.4 21.7 21.7 20.5 25.3 20.5C28.5 20.5 30 18.7 30 16.1S28.1 12 25 12Z" />
-  <path fill="#f56b2b" d="M3 41V34.5C3 23 10.1 15.5 22 15.5H26C16 17.7 13 25.6 13 34V41Z" />
+  <path fill="#0f2a52" d="M3 12V3H25C34 3 40 8 40 16C40 22.4 36.1 26.7 30.3 28.3L40.1 41H28.4L16.3 25.1C18.4 21.7 21.7 20.5 25.3 20.5C28.5 20.5 30 18.7 30 16.1S28.1 12 25 12Z" />
+  <path fill="#16a36a" d="M3 41V34.5C3 23 10.1 15.5 22 15.5H26C16 17.7 13 25.6 13 34V41Z" />
 </svg>

@@ -35,6 +35,8 @@ const titles = {
   voorwaarden: 'Voorwaarden',
   herhalen: 'Slim herhalen',
   weekcheck: 'Weekcheck',
+  examen: 'Oefenexamen',
+  borden: 'Verkeersborden',
   contact: 'Contact',
   wachtlijst: 'Wachtlijst',
 }

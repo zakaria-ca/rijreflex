@@ -62,6 +62,18 @@ for (const route of [
     if (hosted) assert.match(screen, /Inloggen/)
   }
 }
+// Nieuwe pagina's: oefenexamen en verkeersborden.
+const exam = render(<School {...base} route="examen" />)
+assert.match(exam, /<h1[^>]*>Oefen zoals op het examen/)
+assert.match(exam, /Start oefenexamen/)
+assert.doesNotMatch(exam, /undefined|<svg\b/)
+const borden = render(<School {...base} route="borden" />)
+assert.match(borden, /<h1[^>]*>Verkeersborden/)
+assert.equal((borden.match(/class="signCard"/g) || []).length, (borden.match(/<svg\b/g) || []).length)
+assert.ok((borden.match(/class="signCard"/g) || []).length >= 15)
+assert.doesNotMatch(borden, /undefined/)
+assert.match(start, /href="#examen"/)
+assert.match(start, /href="#borden"/)
 if (hosted) {
   const sign = render(<AccountPage {...base} route="inloggen" />)
   assert.match(sign, /href="\/signin-with-chatgpt\?return_to=%2F%3Fverder%3Dmijn" target="_top"/)

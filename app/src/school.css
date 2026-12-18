@@ -3,7 +3,7 @@ body:has(dialog[open]) {
 }
 dialog {
   border: none;
-  border-radius: 16px;
+  border-radius: var(--r-l);
   color: inherit;
   width: min(92%, 560px);
   max-width: 100%;
@@ -12,7 +12,7 @@ dialog {
   max-height: 90dvh;
 }
 dialog::backdrop {
-  background: #0b0e435c;
+  background: #0a1a3366;
   backdrop-filter: blur(4px);
 }
 .dialogBody {
@@ -23,8 +23,8 @@ dialog::backdrop {
   position: absolute;
   top: 15px;
   right: 15px;
-  background: #f2f2f8;
-  border-radius: 7px;
+  background: var(--wash);
+  border-radius: var(--r-s);
   padding: 8px;
 }
 .dialogBody h2,
@@ -91,8 +91,8 @@ form textarea {
   width: 100%;
   min-width: 0;
   padding: 13px;
-  border: 1.5px solid #b9bace;
-  border-radius: 8px;
+  border: 1.5px solid #c3ccd8;
+  border-radius: var(--r-s);
   font-size: 16px;
   font-weight: 450;
   background: white;
@@ -133,7 +133,7 @@ form .check {
   width: 18px;
   height: 18px;
   margin: 2px 0;
-  accent-color: var(--ink);
+  accent-color: var(--blue-700);
 }
 code {
   display: block;
@@ -143,9 +143,9 @@ code {
   line-height: 1.55;
   padding: 20px;
   font-size: 18px;
-  background: #eef5ff;
+  background: var(--ice);
   margin: 20px 0;
-  border-radius: 8px;
+  border-radius: var(--r-s);
 }
 .center {
   text-align: center;
@@ -158,7 +158,7 @@ code {
 [role='alert'] {
   color: #a62315;
   background: #ffede8;
-  border-radius: 12px;
+  border-radius: var(--r-s);
   padding: 12px 16px;
 }
 .notice {
@@ -202,7 +202,7 @@ code {
 }
 .lessonhead {
   padding: 30px;
-  border-radius: 9px;
+  border-radius: var(--r-m);
 }
 .lessonhead h1 {
   font-size: clamp(30px, 3vw, 44px);
@@ -216,7 +216,7 @@ code {
   background: var(--wash);
   margin: 26px 0;
   padding: 22px;
-  border-radius: 9px;
+  border-radius: var(--r-m);
 }
 .self p,
 .self button {
@@ -227,7 +227,8 @@ code {
   font-size: 16px;
 }
 .hint {
-  background: var(--peach);
+  background: var(--ice);
+  border-left: 4px solid var(--blue-600);
   font-size: 16px;
 }
 .account {
@@ -269,19 +270,19 @@ progress {
   border: 0;
   border-radius: 12px;
   overflow: hidden;
-  background: #ededf7;
+  background: var(--wash);
   margin: 12px 0 24px;
-  accent-color: var(--orange);
+  accent-color: var(--green-500);
 }
 progress::-webkit-progress-bar {
-  background: #ededf7;
+  background: var(--wash);
 }
 progress::-webkit-progress-value {
-  background: var(--orange);
+  background: var(--green-500);
   border-radius: 12px;
 }
 progress::-moz-progress-bar {
-  background: var(--orange);
+  background: var(--green-500);
 }
 .dashboard progress {
   margin-top: -6px;
@@ -318,8 +319,9 @@ progress::-moz-progress-bar {
 }
 .choices button {
   padding: 13px 15px;
-  border-radius: 9px;
-  border: 1.5px solid #ced5df;
+  border-radius: var(--r-m);
+  border: 1.5px solid var(--line);
+  background: #fff;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -329,8 +331,8 @@ progress::-moz-progress-bar {
   text-align: left;
 }
 .choices button:not(:disabled):hover {
-  background: #fff1e0;
-  border-color: var(--orange);
+  background: var(--ice);
+  border-color: var(--blue-600);
 }
 .choices span {
   flex-shrink: 0;
@@ -338,24 +340,30 @@ progress::-moz-progress-bar {
   height: 32px;
   display: grid;
   place-items: center;
-  background: #f2f2fa;
-  border-radius: 7px;
+  background: var(--wash);
+  color: var(--secondary);
+  border-radius: var(--r-s);
   font-weight: 700;
 }
-.choices :is(.good, .bad) span {
-  background: white;
+.choices .good span {
+  background: var(--green-600);
+  color: #fff;
+}
+.choices .bad span {
+  background: #c2362b;
+  color: #fff;
 }
 .choices .good,
 .good {
   background: var(--mint);
-  border-color: #43ad7b;
-  color: #005535;
+  border-color: var(--green-500);
+  color: var(--green-700);
 }
 .choices .bad,
 .bad {
-  background: #ffede9;
-  border-color: #e38673;
-  color: #862618;
+  background: #fdf1f0;
+  border-color: #d9584c;
+  color: #9b2a20;
 }
 .feedback {
   padding-bottom: 6px;
@@ -374,8 +382,14 @@ progress::-moz-progress-bar {
 .introduction .btn {
   margin-right: 14px;
 }
-.secondary {
-  background: var(--peach);
+.btn.secondary {
+  background: #fff;
+  color: var(--blue-700);
+  border-color: var(--blue-100);
+}
+.btn.secondary:hover:not(:disabled) {
+  background: var(--ice);
+  border-color: var(--blue-600);
 }
 @media (max-width: 760px) {
   .dashboard .grid,
@@ -478,7 +492,8 @@ progress::-moz-progress-bar {
 }
 
 .lessonhead {
-  background: var(--sand);
+  background: var(--ice);
+  border-left: 4px solid var(--blue-600);
   padding: clamp(1.25rem, 2.4vw, 2rem);
 }
 .lessonhead > div {
@@ -515,7 +530,7 @@ progress::-moz-progress-bar {
 .feedback .self,
 .hint,
 .reading .self {
-  border-radius: 8px;
+  border-radius: var(--r-s);
 }
 .account .actions {
   margin-top: 1.125rem;
@@ -528,11 +543,11 @@ progress::-moz-progress-bar {
   padding: clamp(1.5rem, 2.5vw, 2.45rem);
 }
 .dashboard .box:not(.dark, .wide) .btn {
-  background: var(--ink);
+  background: var(--blue-700);
   color: #fff;
 }
 .dashboard .box:not(.dark, .wide) .btn:hover {
-  background: #29415f;
+  background: var(--blue-900);
 }
 .dashboard .box:not(.dark, .wide) .danger {
   background: #9e2b23;
@@ -557,7 +572,7 @@ button.underline,
 }
 .notice {
   font-size: 1rem;
-  border-radius: 8px;
+  border-radius: var(--r-s);
   max-width: 76rem;
 }
 .notice .underline {
@@ -591,7 +606,7 @@ button.underline,
   cursor: pointer;
 }
 .fileButton:focus-within {
-  outline: 3px solid #1665d7;
+  outline: 3px solid var(--blue-600);
   outline-offset: 4px;
 }
 .fileButton:has(input:focus:not(:focus-visible)) {
@@ -637,7 +652,7 @@ button.underline,
 }
 .confirmation {
   margin-block: 1rem;
-  border-radius: 8px;
+  border-radius: var(--r-s);
   padding: 0.9rem 1rem;
   background: var(--mint);
   color: #144d3d;
@@ -749,5 +764,230 @@ a {
   .resume .btn,
   .introduction .actions .btn {
     width: 100%;
+  }
+}
+
+/* Nieuwe stijl: verankerde secties onder de vaste kop */
+[id] {
+  scroll-margin-top: 5rem;
+}
+/* Leskop en kaarten in de leeromgeving */
+.dashboard .grid .box,
+.introduction,
+.reading > .box {
+  box-shadow: var(--shadow);
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+.introduction > .facts {
+  margin-top: 1.25rem;
+}
+.facts li {
+  flex: 1 1 8rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  color: var(--secondary);
+  font-size: 0.92rem;
+}
+.facts b {
+  display: block;
+  font: 750 1.6rem/1.2 var(--display);
+  color: var(--blue-700);
+}
+/* Oefenexamen */
+.exam {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17rem;
+  gap: 1rem 1.25rem;
+  align-items: start;
+  max-width: 76rem;
+}
+.exam .topLine {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+.timer {
+  font: 750 1.15rem/1 var(--display);
+  font-variant-numeric: tabular-nums;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--r-s);
+  background: var(--ice);
+  color: var(--blue-700);
+}
+.timer.low {
+  background: #fdf1f0;
+  color: #9b2a20;
+}
+.choices .picked {
+  background: var(--ice);
+  border-color: var(--blue-600);
+}
+.choices .picked span {
+  background: var(--blue-600);
+  color: #fff;
+}
+.examNav {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.examNav .btn {
+  min-width: 8rem;
+}
+.overview {
+  padding: 1.25rem !important;
+  position: sticky;
+  top: 5.5rem;
+}
+.dots {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  padding: 0;
+  margin: 1rem 0;
+  list-style: none;
+}
+.dots button {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--r-s);
+  border: 1.5px solid var(--line);
+  font-weight: 650;
+  font-size: 0.9rem;
+  color: var(--secondary);
+}
+.dots .filled {
+  background: var(--blue-700);
+  border-color: var(--blue-700);
+  color: #fff;
+}
+.dots .here {
+  outline: 2px solid var(--green-500);
+  outline-offset: 1px;
+}
+.stopExam {
+  font-size: 0.9rem;
+  color: var(--secondary);
+}
+.examResult.passed {
+  border-top: 5px solid var(--green-500);
+}
+.examResult.failed {
+  border-top: 5px solid var(--blue-600);
+}
+.examResult h1 {
+  margin-top: 0.25rem;
+}
+.scoreLine {
+  font-size: 1.1rem;
+}
+.scoreLine b {
+  color: var(--ink);
+  font: 750 1.6rem var(--display);
+}
+.topicScores {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.topicScores li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 1rem;
+  font-size: 0.95rem;
+}
+.topicScores .bar {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+/* Verkeersborden */
+.signsPage h1 {
+  margin-bottom: 0.25rem;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0.5rem;
+}
+.chips a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 600;
+  font-size: 0.93rem;
+}
+.chips a:hover {
+  border-color: var(--blue-600);
+  color: var(--blue-700);
+}
+.signGroup {
+  margin-top: 2.75rem;
+}
+.signGroup h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+}
+.signGrid {
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  margin-top: 1.25rem;
+}
+.signCard {
+  display: flex;
+  gap: 1.1rem;
+  align-items: flex-start;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  padding: 1.15rem;
+  box-shadow: var(--shadow);
+}
+.signCard h3 {
+  font-size: 1.1rem;
+  display: inline;
+  margin-right: 0.5rem;
+}
+.signCard p {
+  margin-top: 0.4rem;
+  color: var(--secondary);
+  font-size: 0.95rem;
+}
+.signsPage .cta {
+  margin-top: 3rem;
+}
+@media (max-width: 900px) {
+  .exam {
+    grid-template-columns: 1fr;
+  }
+  .overview {
+    position: static;
+  }
+  .dots {
+    grid-template-columns: repeat(auto-fill, minmax(2.6rem, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .examNav .btn {
+    min-width: 0;
+    flex: 1;
+  }
+  .signGrid {
+    grid-template-columns: 1fr;
+  }
+  .signCard svg {
+    width: 64px;
+    height: 64px;
   }
 }

@@ -8,6 +8,8 @@ import { Profile } from '@profile'
 import { Topics } from './Home'
 import Scene from './Scene'
 import { hints } from './hints'
+import { Exam } from './Exam'
+import { Signs } from './Signs'
 
 function Back({ href = '#mijn', children = 'Mijn voortgang' }) {
   return (
@@ -352,6 +354,8 @@ export function School(props) {
     window.scrollTo(0, 0)
   }
   if (run) return <Quiz {...props} key={run.id} run={run} start={start} stop={stop} />
+  if (route === 'examen') return <Exam />
+  if (route === 'borden') return <Signs />
   if (route === 'mijn') return <Dashboard {...props} />
   if (route === 'lessen')
     return (

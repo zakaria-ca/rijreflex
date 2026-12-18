@@ -3,6 +3,11 @@ import { useState, useRef, useEffect } from 'react'
 import { ChevronDown, Menu, X, Plus } from 'lucide-react'
 import { Logo, DrivingPhoto } from './Art'
 import { lessons } from './lessons'
+import { questions } from './practice'
+import { signCount } from './signs'
+import { examSize, examMinutes } from './exam'
+
+const questionCount = questions.length
 
 export function Header({ email, route, pending }) {
   const [menu, setMenu] = useState(false)
@@ -40,7 +45,11 @@ export function Header({ email, route, pending }) {
   useEffect(close, [route])
   const here = (name) => (name === route ? 'page' : undefined)
   const learning =
-    route === 'lessen' || route === 'mijn' || route === 'herhalen' || route.startsWith('les/')
+    route === 'lessen' ||
+    route === 'mijn' ||
+    route === 'herhalen' ||
+    route === 'oefentoets' ||
+    route.startsWith('les/')
   return (
     <header
       id="home"
@@ -76,17 +85,23 @@ export function Header({ email, route, pending }) {
                 <a href="#herhalen" aria-current={here('herhalen')}>
                   Slim herhalen
                 </a>
+                <a href="#oefentoets" aria-current={here('oefentoets')}>
+                  Oefentoets
+                </a>
               </div>
             )}
           </div>
-          <a href="#oefentoets" aria-current={here('oefentoets')}>
-            Oefentoets
+          <a href="#examen" aria-current={here('examen')}>
+            Oefenexamen
+          </a>
+          <a href="#borden" aria-current={here('borden')}>
+            Verkeersborden
           </a>
           <a href="#pakketten" aria-current={here('pakketten')}>
             Pakketten
           </a>
           <a href="#vragen" aria-current={here('vragen')}>
-            Veelgestelde vragen
+            Vragen
           </a>
         </nav>
         <a
@@ -131,15 +146,28 @@ const topics = [
 export function Topics({ scores, all = false }) {
   return (
     <div className="grid topics">
-      {lessons.slice(0, all ? 8 : 4).map((l, n) => (
-        <a key={l.title} href={'#les/' + (n + 1)} className="topic">
-          <span className="topicHead">Les {n + 1}</span>
-          <div className="topicTitle">{all ? l.title : topics[n]}</div>
-          <div className="topicMeta">
-            {scores[n] !== undefined ? <span>{scores[n]} van 4 goed</span> : '4 vragen'}
-          </div>
-        </a>
-      ))}
+      {lessons.slice(0, all ? 8 : 4).map((l, n) => {
+        const score = scores[n]
+        return (
+          <a key={l.title} href={'#les/' + (n + 1)} className="topic">
+            <span className="topicHead">
+              <span className="num" aria-label={'Les ' + (n + 1)}>
+                {n + 1}
+              </span>
+              <span className={'pill' + (score === 4 ? ' done' : score !== undefined ? ' busy' : '')}>
+                {score === undefined ? 'Nieuw' : score === 4 ? 'Alles goed' : 'Gemaakt'}
+              </span>
+            </span>
+            <span className="topicTitle">{all ? l.title : topics[n]}</span>
+            <span className="topicMeta">
+              {score !== undefined ? score + ' van 4 goed' : '4 vragen'}
+              <span className="bar" aria-hidden="true">
+                <i style={{ width: ((score ?? 0) / 4) * 100 + '%' }} />
+              </span>
+            </span>
+          </a>
+        )
+      })}
     </div>
   )
 }
@@ -175,35 +203,52 @@ export function Home({ open, progress }) {
   const active = progress.started != null
   return (
     <>
-      <div className="hero wrap">
-        <div className="intro">
-          <div className="category">
-            Autotheorie <span aria-hidden="true">/</span> Rijbewijs B
+      <div className="heroBand">
+        <div className="hero wrap">
+          <div className="intro">
+            <div className="category">
+              Autotheorie <span aria-hidden="true">/</span> Rijbewijs B
+            </div>
+            <h1>
+              Haal je theorie. <span>Stap voor stap.</span>
+            </h1>
+            <p>
+              Oefen herkenbare verkeerssituaties in korte lessen. Je ziet direct waarom een antwoord goed
+              of fout is en je herhaalt precies wat je nog lastig vindt.
+            </p>
+            <div className="actions">
+              <a className="btn" href={active ? '#mijn' : '#les/1'}>
+                {active ? 'Verder leren' : 'Start gratis proefles'}
+              </a>
+              <button className="how" onClick={() => open('uitleg')}>
+                Zo werkt het
+              </button>
+            </div>
+            <ul className="stats">
+              <li>
+                <b>8</b>lessen
+              </li>
+              <li>
+                <b>{questionCount}</b>oefenvragen
+              </li>
+              <li>
+                <b>{signCount}</b>verkeersborden
+              </li>
+              <li>
+                <b>€ 0</b>om te beginnen
+              </li>
+            </ul>
           </div>
-          <h1>
-            Haal je theorie
-            <br />
-            op jouw tempo<span>.</span>
-          </h1>
-          <p>
-            Oefen herkenbare verkeerssituaties in acht korte lessen. Je krijgt direct uitleg en herhaalt
-            wat je nog lastig vindt.
-          </p>
-          <div className="actions">
-            <a className="btn" href={active ? '#mijn' : '#les/1'}>
-              {active ? 'Verder leren' : 'Start gratis proefles'}
-            </a>
-            <button className="how" onClick={() => open('uitleg')}>
-              Zo werkt het
-            </button>
-          </div>
+          <DrivingPhoto />
         </div>
-        <DrivingPhoto />
       </div>
       <section className="white">
         <div className="wrap section">
           <div className="row sectionHead">
-            <h2>Wat wil je oefenen?</h2>
+            <div>
+              <span className="overline">Theorielessen</span>
+              <h2>Wat wil je oefenen?</h2>
+            </div>
             <a href="#lessen" className="link">
               Alle lessen
             </a>
@@ -211,9 +256,54 @@ export function Home({ open, progress }) {
           <Topics scores={progress.scores} />
         </div>
       </section>
+      <section className="wrap section">
+        <span className="overline">Zo werkt het</span>
+        <h2>In drie stappen klaar voor je examen</h2>
+        <ol className="grid steps" style={{ marginTop: '1.75rem' }}>
+          <li>
+            <h3>Leer de regel</h3>
+            <p>Elke les legt één onderwerp kort en duidelijk uit, met voorbeelden uit het verkeer.</p>
+          </li>
+          <li>
+            <h3>Oefen met uitleg</h3>
+            <p>Na elke vraag zie je meteen waarom het antwoord klopt. Een hint helpt als je twijfelt.</p>
+          </li>
+          <li>
+            <h3>Herhaal en test</h3>
+            <p>Fouten komen vanzelf terug. Daarna test je jezelf met een oefenexamen op tijd.</p>
+          </li>
+        </ol>
+      </section>
+      <section className="white">
+        <div className="wrap section grid features">
+          <article className="box dark feature">
+            <span className="tag">Nieuw</span>
+            <h3>Oefenexamen op tijd</h3>
+            <p>
+              {examSize} vragen uit alle onderwerpen, {examMinutes} minuten de tijd en pas aan het eind
+              je uitslag. Zo went je aan het echte examengevoel.
+            </p>
+            <a className="btn" href="#examen">
+              Start oefenexamen
+            </a>
+          </article>
+          <article className="box feature">
+            <span className="tag blue">Naslag</span>
+            <h3>Verkeersborden</h3>
+            <p>
+              Bekijk de belangrijkste borden per soort: waarschuwing, verbod, gebod en voorrang. Met bij
+              elk bord een korte uitleg.
+            </p>
+            <a className="btn blue" href="#borden">
+              Bekijk de borden
+            </a>
+          </article>
+        </div>
+      </section>
       <section className="wrap section" id="pakketten">
+        <span className="overline">Pakketten</span>
         <h2>Welk pakket past bij jou?</h2>
-        <div className="grid plans">
+        <div className="grid plans" style={{ marginTop: '1.75rem' }}>
           <article className="box">
             <span className="tag">Gratis</span>
             <h3>Rijreflex Start</h3>
@@ -222,7 +312,7 @@ export function Home({ open, progress }) {
               {[
                 '8 lessen en 32 oefenvragen',
                 'Persoonlijke herhaling met uitleg',
-                'Gemengde oefentoets en weekcheck',
+                'Oefentoets, oefenexamen en weekcheck',
               ].map((t) => (
                 <li key={t}>{t}</li>
               ))}
@@ -231,8 +321,8 @@ export function Home({ open, progress }) {
               Bekijk alle lessen
             </a>
           </article>
-          <article className="box dark">
-            <span className="tag">In ontwikkeling</span>
+          <article className="box featured">
+            <span className="tag blue">In ontwikkeling</span>
             <h3>Rijreflex Compleet</h3>
             <p>Meer oefenmateriaal voor je voorbereiding op het theorie-examen.</p>
             <ul>
@@ -246,14 +336,14 @@ export function Home({ open, progress }) {
             </ul>
             {pages ? (
               schoolUrl ? (
-                <a className="btn" href={schoolUrl + '#wachtlijst'}>
+                <a className="btn blue" href={schoolUrl + '#wachtlijst'}>
                   Bekijk de wachtlijst
                 </a>
               ) : (
                 <p className="soon">De startdatum is nog niet bekend.</p>
               )
             ) : (
-              <button className="btn" onClick={() => open('wachtlijst')}>
+              <button className="btn blue" onClick={() => open('wachtlijst')}>
                 Houd me op de hoogte
               </button>
             )}
@@ -263,6 +353,7 @@ export function Home({ open, progress }) {
       <section className="white" id="vragen">
         <div className="wrap section faq">
           <div>
+            <span className="overline">Vragen</span>
             <h2>Veelgestelde vragen</h2>
             {pages ? (
               schoolUrl && (
@@ -299,6 +390,17 @@ export function Home({ open, progress }) {
           </div>
         </div>
       </section>
+      <section className="wrap section">
+        <div className="box dark cta">
+          <div>
+            <h2>Klaar om te beginnen?</h2>
+            <p>De eerste les duurt maar een paar minuten. Je hebt geen account nodig.</p>
+          </div>
+          <a className="btn" href={active ? '#mijn' : '#les/1'}>
+            {active ? 'Verder leren' : 'Start gratis proefles'}
+          </a>
+        </div>
+      </section>
     </>
   )
 }
@@ -311,6 +413,8 @@ export function Footer({ open }) {
           <Logo />
           <div className="footLinks">
             <a href="#lessen">Lessen</a>
+            <a href="#examen">Oefenexamen</a>
+            <a href="#borden">Verkeersborden</a>
             <a href="#mijn">Mijn voortgang</a>
             <button onClick={() => open('uitleg')}>Zo werkt het</button>
             {pages ? (
