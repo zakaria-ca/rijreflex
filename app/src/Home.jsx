@@ -1,22 +1,7 @@
 import { pages, hosted, schoolUrl } from './edition'
 import { useState, useRef, useEffect } from 'react'
-import {
-  Check,
-  ChevronDown,
-  CarFront,
-  UserRound,
-  Menu,
-  X,
-  Plus,
-  CirclePlay,
-  ChartNoAxesColumn,
-  BookOpen,
-  RotateCcw,
-  CircleCheck,
-  Mail,
-  Clock3,
-} from 'lucide-react'
-import { Logo, DrivingPhoto, Sign } from './Art'
+import { ChevronDown, Menu, X, Plus } from 'lucide-react'
+import { Logo, DrivingPhoto } from './Art'
 import { lessons } from './lessons'
 
 export function Header({ email, route, pending }) {
@@ -83,13 +68,13 @@ export function Header({ email, route, pending }) {
                   href="#lessen"
                   aria-current={route === 'lessen' || route.startsWith('les/') ? 'page' : undefined}
                 >
-                  <BookOpen /> Alle theorielessen
+                  Alle theorielessen
                 </a>
                 <a href="#mijn" aria-current={here('mijn')}>
-                  <ChartNoAxesColumn /> Mijn voortgang
+                  Mijn voortgang
                 </a>
                 <a href="#herhalen" aria-current={here('herhalen')}>
-                  <RotateCcw /> Slim herhalen
+                  Slim herhalen
                 </a>
               </div>
             )}
@@ -108,7 +93,6 @@ export function Header({ email, route, pending }) {
           href={pages ? (schoolUrl ? schoolUrl + '#inloggen' : '#mijn') : email ? '#mijn' : '#inloggen'}
           className="btn small"
         >
-          <UserRound size={20} />
           {pages
             ? schoolUrl
               ? 'Inloggen'
@@ -148,20 +132,11 @@ export function Topics({ scores, all = false }) {
   return (
     <div className="grid topics">
       {lessons.slice(0, all ? 8 : 4).map((l, n) => (
-        <a key={l.title} href={'#les/' + (n + 1)} className={'topic color' + n}>
-          <div className="topicHead">
-            <Sign n={n} />
-            <span>Les {n + 1}</span>
-          </div>
+        <a key={l.title} href={'#les/' + (n + 1)} className="topic">
+          <span className="topicHead">Les {n + 1}</span>
           <div className="topicTitle">{all ? l.title : topics[n]}</div>
-          <div className="row">
-            {scores[n] !== undefined ? (
-              <span>
-                <CircleCheck size={16} /> {scores[n]} van 4 goed
-              </span>
-            ) : (
-              '4 vragen'
-            )}
+          <div className="topicMeta">
+            {scores[n] !== undefined ? <span>{scores[n]} van 4 goed</span> : '4 vragen'}
           </div>
         </a>
       ))}
@@ -203,7 +178,7 @@ export function Home({ open, progress }) {
       <div className="hero wrap">
         <div className="intro">
           <div className="category">
-            <CarFront size={20} /> Autotheorie <span aria-hidden="true">/</span> Rijbewijs B
+            Autotheorie <span aria-hidden="true">/</span> Rijbewijs B
           </div>
           <h1>
             Haal je theorie
@@ -219,7 +194,6 @@ export function Home({ open, progress }) {
               {active ? 'Verder leren' : 'Start gratis proefles'}
             </a>
             <button className="how" onClick={() => open('uitleg')}>
-              <CirclePlay size={22} />
               Zo werkt het
             </button>
           </div>
@@ -250,10 +224,7 @@ export function Home({ open, progress }) {
                 'Persoonlijke herhaling met uitleg',
                 'Gemengde oefentoets en weekcheck',
               ].map((t) => (
-                <li key={t}>
-                  <Check />
-                  {t}
-                </li>
+                <li key={t}>{t}</li>
               ))}
             </ul>
             <a className="btn" href="#lessen">
@@ -270,10 +241,7 @@ export function Home({ open, progress }) {
                 'Meer onderwerpen en kijkoefeningen',
                 'Uitgebreide oefenexamens',
               ].map((t) => (
-                <li key={t}>
-                  <Check />
-                  {t}
-                </li>
+                <li key={t}>{t}</li>
               ))}
             </ul>
             {pages ? (
@@ -282,13 +250,11 @@ export function Home({ open, progress }) {
                   Bekijk de wachtlijst
                 </a>
               ) : (
-                <p className="soon">
-                  <Clock3 size={18} /> De startdatum is nog niet bekend.
-                </p>
+                <p className="soon">De startdatum is nog niet bekend.</p>
               )
             ) : (
               <button className="btn" onClick={() => open('wachtlijst')}>
-                Houd me op de hoogte <Mail size={19} />
+                Houd me op de hoogte
               </button>
             )}
           </article>

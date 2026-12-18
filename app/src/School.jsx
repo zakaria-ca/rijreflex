@@ -1,23 +1,11 @@
 import { useEffect, useState, useRef } from 'react'
-import {
-  Check,
-  Clock3,
-  Brain,
-  CalendarCheck,
-  Lightbulb,
-  RotateCcw,
-  BookOpen,
-  ClipboardCheck,
-  ListChecks,
-  X,
-} from 'lucide-react'
+import { Check, X } from 'lucide-react'
 import { lessons } from './lessons'
 import { recall, transfer } from './transfer'
 import { review, generateTest, questions, shuffle } from './practice'
 import { answerChange, nextLesson } from './progress'
 import { Profile } from '@profile'
 import { Topics } from './Home'
-import { Sign } from './Art'
 import Scene from './Scene'
 import { hints } from './hints'
 
@@ -45,8 +33,7 @@ function Lesson({ n, start, draft }) {
     <div className="wrap section reading">
       <Back href="#lessen">Alle lessen</Back>
       <div className="box">
-        <div className={'lessonhead color' + n}>
-          <Sign n={n} />
+        <div className="lessonhead">
           <div>{'Les\u00a0' + (n + 1) + '\u00a0van\u00a08 · 4\u00a0vragen'}</div>
           <h1>{lesson.title}</h1>
           <p>{lesson.intro}</p>
@@ -69,9 +56,7 @@ function Lesson({ n, start, draft }) {
           </div>
         ))}
         <div className="self">
-          <h3>
-            <Lightbulb /> In je eigen woorden
-          </h3>
+          <h3>In je eigen woorden</h3>
           <p>{recall[n].prompt}</p>
           <button className="underline" aria-expanded={unfold} onClick={() => reveal(!unfold)}>
             {unfold ? 'Verberg voorbeeld' : 'Bekijk voorbeeldantwoord'}
@@ -126,9 +111,6 @@ function Quiz({ run, start, stop, save, today }) {
     return (
       <div className="wrap section reading">
         <div className="box result">
-          <i className="round">
-            <ListChecks />
-          </i>
           <p>{title}</p>
           <h1 ref={heading} tabIndex={-1}>
             {correct} van {total} goed
@@ -156,7 +138,6 @@ function Quiz({ run, start, stop, save, today }) {
           ))}
           {mode !== 'week' && (
             <div className="hint">
-              <CalendarCheck />
               Je herhalingen staan in Mijn voortgang. Kom ook morgen terug om te oefenen.
             </div>
           )}
@@ -180,7 +161,7 @@ function Quiz({ run, start, stop, save, today }) {
       <div className="row topLine">
         <strong>{title}</strong>
         <button className="link" onClick={stop}>
-          Stoppen <X size={19} />
+          Stoppen
         </button>
       </div>
       <div className="box">
@@ -228,7 +209,6 @@ function Quiz({ run, start, stop, save, today }) {
         {!checked && mode !== 'week' && mode !== 'test' && (
           <div className="hintArea">
             <button className="link" aria-expanded={hint} onClick={() => showHint(!hint)}>
-              <Lightbulb size={19} />
               {hint ? 'Verberg hint' : 'Geef een hint'}
             </button>
             {hint && <p className="hint">{hints[q.key]}</p>}
@@ -289,9 +269,7 @@ function Dashboard({ progress, email, open, signout, today, save, profile }) {
       <h1>Mijn Rijreflex</h1>
       <div className="grid">
         <article className="box wide">
-          <h3>
-            <BookOpen /> Jouw lessen
-          </h3>
+          <h3>Jouw lessen</h3>
           <p>{count} van 8 lessen afgerond</p>
           <progress value={count} max="8" aria-label="Lessen afgerond" />
           {n !== -1 ? (
@@ -312,9 +290,7 @@ function Dashboard({ progress, email, open, signout, today, save, profile }) {
           )}
         </article>
         <article className="box dark">
-          <h3>
-            <RotateCcw /> Slim herhalen
-          </h3>
+          <h3>Slim herhalen</h3>
           <p>
             {due.length ? due.length + (due.length === 1 ? ' vraag' : ' vragen') + ' te herhalen. ' : ''}
             {agenda(next)} {mistakes.length > 0 && 'Je kunt ook direct je fouten oefenen.'}
@@ -322,9 +298,7 @@ function Dashboard({ progress, email, open, signout, today, save, profile }) {
           <Go href="#herhalen">Mijn herhalingen</Go>
         </article>
         <article className="box">
-          <h3>
-            <ClipboardCheck /> Oefentoets
-          </h3>
+          <h3>Oefentoets</h3>
           <p>
             {progress.test == null
               ? 'Test wat je kent met tien vragen uit verschillende lessen.'
@@ -333,9 +307,7 @@ function Dashboard({ progress, email, open, signout, today, save, profile }) {
           <Go href="#oefentoets">Naar de oefentoets</Go>
         </article>
         <article className="box">
-          <h3>
-            <CalendarCheck /> Weekcheck
-          </h3>
+          <h3>Weekcheck</h3>
           <p>
             {progress.week != null
               ? 'Je haalde ' + progress.week + ' van 8 bij de weekcheck.'
@@ -416,9 +388,6 @@ export function School(props) {
       <div className="box introduction">
         {route === 'herhalen' ? (
           <>
-            <i className="round">
-              <RotateCcw />
-            </i>
             <h1>Slim herhalen</h1>
             <p>
               {agenda(next)} Een goede herhaling vergroot de tussenpoos van één naar drie, zeven en
@@ -453,16 +422,12 @@ export function School(props) {
           </>
         ) : route === 'oefentoets' ? (
           <>
-            <i className="round">
-              <ClipboardCheck />
-            </i>
             <h1>Oefentoets</h1>
             <p>
               Wat weet je al? Oefen met tien vragen uit alle acht lessen. Je krijgt per vraag uitleg en
               aan het einde zie je je score. Er is geen tijdslimiet.
             </p>
             <div className="hint">
-              <Clock3 />
               Ongeveer 5 minuten · Eigen oefenvragen, geen officieel CBR-examen.
             </div>
             <Go
@@ -478,9 +443,6 @@ export function School(props) {
           </>
         ) : route === 'weekcheck' ? (
           <>
-            <i className="round">
-              <Brain />
-            </i>
             <h1>Weekcheck</h1>
             <p>
               Eén week na je eerste oefenvraag test je je kennis met acht andere verkeerssituaties. Zo
@@ -489,7 +451,6 @@ export function School(props) {
             {wait === null || wait > 0 ? (
               <>
                 <div className="hint">
-                  <CalendarCheck />
                   {wait === null
                     ? 'Beantwoord eerst een oefenvraag.'
                     : 'Nog ' + wait + (wait === 1 ? ' dag' : ' dagen') + ' tot de weekcheck.'}

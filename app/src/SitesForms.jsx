@@ -1,14 +1,11 @@
 import { useState, useRef, useEffect } from 'react'
-import { LockKeyhole, X, Check } from 'lucide-react'
+import { X } from 'lucide-react'
 import { chatGPTSignInPath } from './sites-auth.js'
 import { Dialog as PracticeDialog } from './StaticForms'
 
 function SignIn({ next, active }) {
   return (
     <>
-      <i className="round">
-        <LockKeyhole />
-      </i>
       <h1>Inloggen</h1>
       <p>
         {next === 'contact'
@@ -66,9 +63,6 @@ function Message({ profile, type }) {
   if (sent || (list && viewer.subscribed))
     return (
       <>
-        <i className="round">
-          <Check />
-        </i>
         <h1>{list ? 'Je staat op de wachtlijst' : 'Je bericht is opgeslagen'}</h1>
         <p>
           {list

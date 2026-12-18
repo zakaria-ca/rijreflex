@@ -1,14 +1,10 @@
-import { UserRound } from 'lucide-react'
 import { schoolUrl } from './edition.js'
 import { CopyResults } from './Backup'
 import { importProgress } from './backup.js'
 export function Profile({ active, open, progress, save }) {
   return (
     <div className="box account">
-      <h3>
-        <UserRound />
-        Je oefent als gast
-      </h3>
+      <h3>Je oefent als gast</h3>
       <p>
         Je resultaten staan alleen in deze browser. Bewaar een kopie om op een ander apparaat verder te
         gaan.

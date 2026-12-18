@@ -46,10 +46,6 @@ dialog::backdrop {
   font: 650 18px/1 var(--display);
   flex-shrink: 0;
 }
-.box > .round,
-.dialogBody > .round {
-  margin-bottom: 20px;
-}
 .step {
   display: flex;
   align-items: flex-start;
@@ -70,9 +66,6 @@ dialog::backdrop {
 .dialogBody .step p {
   margin: 3px 0 0;
   font-size: 16px;
-}
-.dialogBody .step:nth-of-type(2) i {
-  background: var(--wash);
 }
 
 .narrow {
@@ -193,8 +186,8 @@ code {
 .reading h1 + p,
 .prose h3 + p,
 .all > p,
-.introduction > *,
-.result > p,
+.introduction > :not(:first-child),
+.result > p:not(:first-child),
 .result h1 {
   margin-top: 17px;
 }
@@ -215,10 +208,6 @@ code {
   font-size: clamp(30px, 3vw, 44px);
   margin-top: 12px;
 }
-.lessonhead .sign {
-  float: right;
-  margin-left: 12px;
-}
 .lessonhead p {
   font-size: 18px;
 }
@@ -228,13 +217,6 @@ code {
   margin: 26px 0;
   padding: 22px;
   border-radius: 9px;
-}
-.self h3,
-.dashboard h3,
-.hint {
-  display: flex;
-  align-items: center;
-  gap: 12px;
 }
 .self p,
 .self button {
@@ -408,9 +390,6 @@ progress::-moz-progress-bar {
   .lessonhead {
     padding: 20px;
   }
-  .lessonhead .sign {
-    width: 54px;
-  }
   .step {
     gap: 12px;
     margin-top: 22px;
@@ -424,9 +403,6 @@ progress::-moz-progress-bar {
     height: 34px;
     font-size: 16px;
   }
-  .step .round svg {
-    width: 20px;
-  }
   .dialogBody {
     padding: 46px 24px 28px;
   }
@@ -436,7 +412,6 @@ progress::-moz-progress-bar {
   .self,
   .hint {
     padding: 16px;
-    align-items: flex-start;
   }
   .lessonhead p {
     font-size: 16px;
@@ -505,9 +480,6 @@ progress::-moz-progress-bar {
 .lessonhead {
   background: var(--sand);
   padding: clamp(1.25rem, 2.4vw, 2rem);
-}
-.lessonhead .sign {
-  width: 3.8rem;
 }
 .lessonhead > div {
   color: var(--secondary);
@@ -583,9 +555,6 @@ button.underline,
 .actions .link {
   min-height: 2.25rem;
 }
-.topic svg.sign {
-  stroke-width: 1;
-}
 .notice {
   font-size: 1rem;
   border-radius: 8px;
@@ -609,7 +578,6 @@ button.underline,
   position: relative;
   min-height: 2.75rem;
   padding: 0.6rem 1.05rem;
-  gap: 8px;
   font-size: 0.97rem;
   cursor: pointer;
 }
@@ -675,9 +643,6 @@ button.underline,
   color: #144d3d;
 }
 @media (max-width: 760px) {
-  .lessonhead .sign {
-    width: 2.9rem;
-  }
   .step {
     gap: 0.875rem;
     margin-top: 1.5rem;

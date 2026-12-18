@@ -1,19 +1,14 @@
 import { useState } from 'react'
-import { UserRound, LogOut } from 'lucide-react'
 export function Profile({ email, open, signout, active }) {
   const [error, fail] = useState('')
   return (
     <div className="box account">
-      <h3>
-        <UserRound />
-        {email ? 'Je account' : 'Je oefent als gast'}
-      </h3>
+      <h3>{email ? 'Je account' : 'Je oefent als gast'}</h3>
       {email ? (
         <>
           <p>Ingelogd als {email}. Je voortgang wordt opgeslagen in je account.</p>
           <div className="actions">
             <button className="link" onClick={() => signout().catch((e) => fail(e.message))}>
-              <LogOut size={20} />
               Uitloggen
             </button>
             <button className="minor underline" onClick={() => open('delete')}>

@@ -1,5 +1,5 @@
 import { useRef, useEffect } from 'react'
-import { X, BookOpen, CalendarCheck, MessageCircleQuestion } from 'lucide-react'
+import { X } from 'lucide-react'
 export function Dialog({ type, close, save }) {
   const ref = useRef()
   useEffect(() => {
@@ -28,24 +28,21 @@ export function Dialog({ type, close, save }) {
             <h2 id="modalTitle">Zo werkt Rijreflex</h2>
             {[
               [
-                BookOpen,
                 'Kies een les',
                 'Lees drie korte stukken over één verkeerssituatie. Leg de regel daarna hardop uit in je eigen woorden.',
               ],
               [
-                MessageCircleQuestion,
                 'Probeer het zelf',
                 'Beantwoord vier vragen. Je krijgt direct uitleg, ook als je antwoord goed is.',
               ],
               [
-                CalendarCheck,
                 'Kom morgen terug',
                 'In Mijn voortgang staan je herhalingen. Na een week krijg je acht nieuwe situaties in de weekcheck.',
               ],
-            ].map(([Icon, title, text]) => (
+            ].map(([title, text], i) => (
               <div className="step" key={title}>
-                <i className="round">
-                  <Icon />
+                <i className="round" aria-hidden="true">
+                  {i + 1}
                 </i>
                 <div>
                   <strong>{title}</strong>

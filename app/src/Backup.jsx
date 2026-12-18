@@ -1,5 +1,4 @@
 import { useId, useState } from 'react'
-import { Download, FolderOpen } from 'lucide-react'
 import { backupText, restoreText } from './backup.js'
 
 export function CopyResults({ progress, onImport }) {
@@ -47,7 +46,6 @@ export function CopyResults({ progress, onImport }) {
             href={'data:application/json;charset=utf-8,' + encodeURIComponent(backupText(progress))}
             download="rijreflex-voortgang.json"
           >
-            <Download size={18} />
             Bewaar een kopie
           </a>
         )}
@@ -62,7 +60,6 @@ export function CopyResults({ progress, onImport }) {
             inform('')
           }}
         >
-          <FolderOpen size={18} />
           Kopie openen
         </button>
       </div>
@@ -82,7 +79,6 @@ export function CopyResults({ progress, onImport }) {
                 aria-labelledby={id + 'titel ' + id + 'knop'}
                 aria-describedby={id + 'naam'}
               />
-              <FolderOpen size={18} aria-hidden="true" />
               <span id={id + 'knop'}>Kies een bestand</span>
             </label>
             <span id={id + 'naam'} className="fileName">

@@ -1,15 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import {
-  Check,
-  LockKeyhole,
-  Eye,
-  EyeOff,
-  X,
-  BookOpen,
-  CalendarCheck,
-  MessageCircleQuestion,
-  ShieldCheck,
-} from 'lucide-react'
+import { Eye, EyeOff, X } from 'lucide-react'
 export async function api(endpoint, data) {
   let res, result
   try {
@@ -103,9 +93,6 @@ export function Account({ route, login, progress }) {
   return (
     <div className="wrap section narrow">
       <div className="box formBox">
-        <i className="round">
-          <LockKeyhole />
-        </i>
         <h1>{title}</h1>
         <p>
           {signup
@@ -195,9 +182,6 @@ function Contact({ waitlist, close }) {
   }
   return done ? (
     <>
-      <i className="round">
-        <Check />
-      </i>
       <h2 id="modalTitle">{waitlist ? 'Je staat op de lijst!' : 'Bericht ontvangen'}</h2>
       <p>
         {waitlist
@@ -296,9 +280,6 @@ export function Dialog({ type, close, signout, code, save, email, reconnect }) {
         )}
         {secure ? (
           <>
-            <i className="round">
-              <ShieldCheck />
-            </i>
             <h2 id="modalTitle">Bewaar je herstelcode</h2>
             <p>
               Dit is de enige manier om een vergeten wachtwoord te herstellen. Bewaar de code nu in je
@@ -323,24 +304,21 @@ export function Dialog({ type, close, signout, code, save, email, reconnect }) {
             <h2 id="modalTitle">Zo werkt Rijreflex</h2>
             {[
               [
-                BookOpen,
                 'Kies een les',
                 'Lees drie korte stukken over één verkeerssituatie. Leg de regel daarna hardop uit in je eigen woorden.',
               ],
               [
-                MessageCircleQuestion,
                 'Probeer het zelf',
                 'Beantwoord vier vragen. Je krijgt direct uitleg, ook als je antwoord goed is.',
               ],
               [
-                CalendarCheck,
                 'Kom morgen terug',
                 'In Mijn voortgang staan je herhalingen. Na een week krijg je acht nieuwe situaties in de weekcheck.',
               ],
-            ].map(([Icon, title, text]) => (
+            ].map(([title, text], i) => (
               <div className="step" key={title}>
-                <i className="round">
-                  <Icon />
+                <i className="round" aria-hidden="true">
+                  {i + 1}
                 </i>
                 <div>
                   <strong>{title}</strong>

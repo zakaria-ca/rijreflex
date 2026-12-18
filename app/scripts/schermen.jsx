@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import { Home, Header, Footer } from '../src/Home'
 import { School } from '../src/School'
 import { AccountPage, Policy } from '../src/SitesForms'
-import { Account as LocalAccount } from '../src/Forms'
+import { Account as LocalAccount, Dialog as LocalDialog } from '../src/Forms'
+import { Dialog as PracticeDialog } from '../src/StaticForms'
 import { initial } from '../src/practice.js'
 import { pages, hosted } from '../src/edition.js'
 
@@ -23,7 +24,21 @@ for (const logo of logos) {
   assert.match(logo, /href="#home" aria-label="Rijreflex home"/)
   assert.match(logo, /<img src="\/rijreflex.svg" alt="Rijreflex"/)
 }
-const photos = render(<Home {...base} />).match(/<img [^>]+>/g) || []
+// Behoud de bediening van het menu en uitklapbare vragen. De rest van de startpagina is tekst en foto.
+const home = render(<Home {...base} />)
+assert.match(home, /class="category">Autotheorie /)
+assert.match(home, /class="how">Zo werkt het<\/button>/)
+assert.doesNotMatch(home.replace(/<summary>.*?<\/summary>/g, ''), /<svg\b/)
+assert.equal((home.match(/<summary>/g) || []).length, (home.match(/<svg\b/g) || []).length)
+const header = render(<Header route="home" email="leerling@example.org" />)
+assert.match(header, /aria-label="Menu"/)
+assert.doesNotMatch(header, /<a [^>]+class="btn small"><svg/)
+const Dialog = pages || hosted ? PracticeDialog : LocalDialog
+const explanation = render(<Dialog type="uitleg" />)
+assert.match(explanation, /aria-label="Sluiten"/)
+assert.equal((explanation.match(/<svg\b/g) || []).length, 1)
+assert.equal((explanation.match(/class="step"/g) || []).length, 3)
+const photos = home.match(/<img [^>]+>/g) || []
 assert.equal(photos.length, 1)
 assert.match(photos[0], /src="\/rijles.webp"/)
 assert.match(photos[0], /alt="[^"]+achter het stuur[^"]+"/)
@@ -40,7 +55,7 @@ for (const route of [
 ]) {
   const screen = render(<School {...base} route={route} />)
   assert.match(screen, /<h1/)
-  assert.doesNotMatch(screen, /Pagina niet gevonden|undefined/)
+  assert.doesNotMatch(screen, /Pagina niet gevonden|undefined|<svg\b/)
   if (route === 'mijn') {
     assert.match(screen, /Je oefent als gast/)
     if (hosted || pages) assert.match(screen, /Kopie openen/)
@@ -50,7 +65,7 @@ for (const route of [
 if (hosted) {
   const sign = render(<AccountPage {...base} route="inloggen" />)
   assert.match(sign, /href="\/signin-with-chatgpt\?return_to=%2F%3Fverder%3Dmijn" target="_top"/)
-  assert.doesNotMatch(sign, /type="password"/)
+  assert.doesNotMatch(sign, /type="password"|<svg\b/)
   const profile = {
     viewer: { actor: 'fictief', email: 'leerling@example.org' },
     localGuest: { ...initial, started: 900 },

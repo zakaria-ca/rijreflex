@@ -83,7 +83,6 @@ svg {
   flex-shrink: 0;
   stroke-width: 1.8;
 }
-svg.sign,
 .scene svg {
   stroke-width: initial;
 }
@@ -132,10 +131,7 @@ nav button,
 .how,
 .link,
 .row,
-.footLinks,
-.plans li,
-.topic span,
-.topicHead {
+.footLinks {
   display: flex;
   align-items: center;
 }
@@ -190,7 +186,7 @@ nav button[aria-expanded='true'] svg {
 .dropdown {
   position: absolute;
   background: white;
-  min-width: 14.25rem;
+  min-width: 12.5rem;
   border-radius: 12px;
   padding: 8px;
   box-shadow: 0 12px 30px #18284413;
@@ -199,17 +195,12 @@ nav button[aria-expanded='true'] svg {
   left: -18px;
 }
 .dropdown a {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  display: block;
   padding: 12px;
   border-radius: 6px;
 }
 .dropdown a:hover {
   background: var(--sand);
-}
-.dropdown svg {
-  width: 20px;
 }
 .menu {
   display: none;
@@ -233,7 +224,6 @@ nav button[aria-expanded='true'] svg {
 }
 .btn.small {
   min-height: 2.75rem;
-  gap: 9px;
   font-size: 0.98rem;
   padding: 0.675rem 1.18rem;
   background: var(--ink);
@@ -262,10 +252,6 @@ nav button[aria-expanded='true'] svg {
   font-weight: 650;
   line-height: 1.4;
   letter-spacing: 0.015em;
-}
-.category svg {
-  color: var(--accent);
-  stroke-width: 2;
 }
 .category span {
   color: #95a0ab;
@@ -299,13 +285,8 @@ nav button[aria-expanded='true'] svg {
 .link {
   font-weight: 640;
   letter-spacing: -0.012em;
-  gap: 9px;
   font-size: 1rem;
   width: fit-content;
-}
-.link:not(:has(svg)),
-.back,
-.sectionHead .link {
   text-decoration: underline;
   text-underline-offset: 0.26em;
   text-decoration-color: #9da7b7;
@@ -337,8 +318,7 @@ nav button[aria-expanded='true'] svg {
 .section {
   padding: clamp(3.2rem, 5vw, 5rem) 0;
 }
-.row,
-.topicHead {
+.row {
   justify-content: space-between;
   gap: 15px;
 }
@@ -354,7 +334,7 @@ nav button[aria-expanded='true'] svg {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .topic {
-  position: relative;
+  min-width: 0;
   border-radius: 13px;
   border: 1px solid var(--line);
   background: #fff;
@@ -371,17 +351,11 @@ nav button[aria-expanded='true'] svg {
   box-shadow: 0 6px 20px #152b460d;
   border-color: #909eaf;
 }
-.sign {
-  width: 3.5rem;
-}
 .topicHead {
-  margin-bottom: 0.82rem;
-}
-.topicHead span {
   font-size: 0.875rem;
-  color: var(--secondary);
-  font-weight: 500;
-  letter-spacing: 0.012em;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--accent);
 }
 .topicTitle {
   font-size: clamp(1.19rem, 1.55vw, 1.45rem);
@@ -390,16 +364,13 @@ nav button[aria-expanded='true'] svg {
   line-height: 1.26;
   overflow-wrap: break-word;
 }
-.topic .row {
+.topicMeta {
   font-size: 0.94rem;
   color: var(--secondary);
   font-weight: 480;
   margin-top: auto;
 }
-.topic span {
-  gap: 6px;
-}
-.topic .row span {
+.topicMeta span {
   color: #116246;
 }
 .plans {
@@ -444,30 +415,17 @@ nav button[aria-expanded='true'] svg {
   color: var(--secondary);
 }
 .plans ul {
-  list-style: none;
-  padding: 0;
+  padding-inline-start: 1.15em;
   margin: 20px 0 26px;
 }
 .plans li {
-  gap: 12px;
+  padding-inline-start: 0.25em;
   margin: 9px 0;
-  align-items: flex-start;
-}
-.plans li svg {
-  width: 19px;
-  margin-top: 0.22em;
-  color: #137357;
-}
-.plans .dark li svg {
-  color: #ffb080;
 }
 .plans .btn {
   margin-top: auto;
 }
 .plans .dark .soon {
-  display: flex;
-  align-items: center;
-  gap: 9px;
   margin-top: auto;
   font-size: 0.95rem;
   color: #ffd2b5;
@@ -621,7 +579,6 @@ footer {
   }
   .intro .how {
     font-size: 0.95rem;
-    gap: 0.38rem;
   }
   .intro p {
     font-size: 1rem;
@@ -704,9 +661,6 @@ footer {
     gap: 6px;
     border-radius: 11px;
   }
-  .topic .sign {
-    width: 3rem;
-  }
 }
 @media (max-width: 560px) {
   .nav {
@@ -717,14 +671,9 @@ footer {
     width: clamp(6.75rem, 31vw, 8.25rem);
   }
   .nav .btn {
-    min-height: 2.55rem;
+    min-height: 2.75rem;
     padding: 0.65rem 0.82rem;
     font-size: 0.91rem;
-    gap: 6px;
-  }
-  .nav .btn svg {
-    width: 17px;
-    height: 17px;
   }
   .category {
     font-size: 0.875rem;
@@ -750,10 +699,6 @@ footer {
   }
   .link {
     font-size: 0.94rem;
-    gap: 6px;
-  }
-  .link svg {
-    width: 18px;
   }
   .topics {
     gap: 12px;
@@ -761,22 +706,11 @@ footer {
   .topic {
     padding: 1rem 0.88rem;
   }
-  .topicHead {
-    gap: 6px;
-    margin-bottom: 0.65rem;
-  }
   .topicTitle {
     font-size: clamp(1rem, 4.08vw, 1.18rem);
   }
-  .topic .row {
+  .topicMeta {
     font-size: 0.875rem;
-    gap: 3px;
-  }
-  .topic span {
-    gap: 4px;
-  }
-  .topic .sign {
-    width: 2.6rem;
   }
   .plans {
     margin-top: 1.5rem;
@@ -802,25 +736,15 @@ footer {
   }
   .intro .how {
     font-size: 0.875rem;
-    gap: 0.3rem;
-  }
-  .intro .how svg {
-    width: 18px;
   }
   .nav .btn {
     padding: 0.5rem 0.7rem;
     font-size: 0.875rem;
   }
-  .nav .btn svg {
-    display: none;
-  }
   .topic {
     padding: 0.8rem 0.65rem;
   }
   .sectionHead .link {
-    font-size: 0.875rem;
-  }
-  .topicHead span {
     font-size: 0.875rem;
   }
 }

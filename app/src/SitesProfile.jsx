@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { UserRound, LogOut } from 'lucide-react'
 import { CopyResults } from './Backup'
 import { importProgress } from './backup.js'
 import { chatGPTSignOutPath } from './sites-auth.js'
@@ -33,10 +32,7 @@ export function Profile({ profile, open, progress, active, save, signout }) {
   }
   return (
     <section className="box account">
-      <h3>
-        <UserRound />
-        {viewer ? 'Je account' : 'Je oefent als gast'}
-      </h3>
+      <h3>{viewer ? 'Je account' : 'Je oefent als gast'}</h3>
       {viewer ? (
         <>
           <p>
@@ -93,7 +89,6 @@ export function Profile({ profile, open, progress, active, save, signout }) {
         {viewer ? (
           <>
             <a className="link" href={chatGPTSignOutPath()} target="_top" onClick={signout}>
-              <LogOut size={18} />
               Uitloggen
             </a>
             <button className="minor underline" onClick={() => open('delete')}>
