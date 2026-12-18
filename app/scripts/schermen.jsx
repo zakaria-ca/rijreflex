@@ -17,7 +17,18 @@ const start = render(
   </>,
 )
 assert.match(start, /Start gratis proefles/)
-assert.equal((start.match(/<img /g) || []).length, 3)
+const logos = start.match(/<a class="logo".*?<\/a>/g) || []
+assert.equal(logos.length, 2)
+for (const logo of logos) {
+  assert.match(logo, /href="#home" aria-label="Rijreflex home"/)
+  assert.match(logo, /<img src="\/rijreflex.svg" alt="Rijreflex"/)
+}
+const photos = render(<Home {...base} />).match(/<img [^>]+>/g) || []
+assert.equal(photos.length, 1)
+assert.match(photos[0], /src="\/rijles.webp"/)
+assert.match(photos[0], /alt="[^"]+achter het stuur[^"]+"/)
+assert.match(photos[0], /fetchPriority="high"/i)
+assert.doesNotMatch(start, /collage|borden\.webp|kust\.webp/)
 assert.doesNotMatch(start, /class="(rays|smiley|trail|spark|learner)"/)
 for (const route of [
   'lessen',

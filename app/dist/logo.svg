@@ -1,8 +1,6 @@
-<svg viewBox="0 0 54 46" xmlns="http://www.w3.org/2000/svg" fill="none">
- <path d="M7 12H23M3 22H19M8 32H24" stroke="#ff782d" stroke-width="5.2" stroke-linecap="round"/>
- <g transform="rotate(-16 32 23)">
- <circle cx="32" cy="23" r="18.2" fill="#ff8a40" stroke="#ff782d" stroke-width="4"/>
- <path d="M18 20Q32 17 46 20M18 21Q30 21 32 36Q34 21 46 21" stroke="#11144c" stroke-width="4" stroke-linejoin="round"/>
- <circle cx="32" cy="23" r="4.3" fill="#11144c"/>
- <circle cx="32" cy="23" r="17" stroke="#11144c" stroke-width="4.6"/>
- </g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="1.5 2 40 40">
+  <title>Rijreflex</title>
+  <style>@media (prefers-color-scheme: dark) { path:first-of-type { fill: #fff } }</style>
+  <path fill="#14233b" d="M3 12V3H25C34 3 40 8 40 16C40 22.4 36.1 26.7 30.3 28.3L40.1 41H28.4L16.3 25.1C18.4 21.7 21.7 20.5 25.3 20.5C28.5 20.5 30 18.7 30 16.1S28.1 12 25 12Z" />
+  <path fill="#f56b2b" d="M3 41V34.5C3 23 10.1 15.5 22 15.5H26C16 17.7 13 25.6 13 34V41Z" />
+</svg>

@@ -21,14 +21,14 @@ const assets = {}
 for (const name of readdirSync(client, { recursive: true }).sort()) {
   if (['assets', 'licenties'].includes(name)) continue
   if (
-    !/^(index\.html|logo\.svg|(rijles|borden|kust)\.webp|assets\/[\w-]+\.(woff2|css|js)|licenties\/[\w-]+\.txt)$/.test(
+    !/^(index\.html|(logo|rijreflex)\.svg|rijles\.webp|assets\/[\w-]+\.(woff2|css|js)|licenties\/[\w-]+\.txt)$/.test(
       name,
     )
   )
     throw Error('Onverwacht webbestand ' + name)
   assets['/' + name] = [types[extname(name)], read(join(client, name)).toString('base64')]
 }
-assert(assets['/index.html'] && assets['/rijles.webp'])
+for (const file of ['/index.html', '/logo.svg', '/rijreflex.svg', '/rijles.webp']) assert(assets[file])
 await build({
   configFile: false,
   mode: 'sites',

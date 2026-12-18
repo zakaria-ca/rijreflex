@@ -16,7 +16,7 @@ import {
   Mail,
   Clock3,
 } from 'lucide-react'
-import { Logo, Collage, Sign } from './Art'
+import { Logo, DrivingPhoto, Sign } from './Art'
 import { lessons } from './lessons'
 
 export function Header({ email, route, pending }) {
@@ -224,7 +224,7 @@ export function Home({ open, progress }) {
             </button>
           </div>
         </div>
-        <Collage />
+        <DrivingPhoto />
       </div>
       <section className="white">
         <div className="wrap section">

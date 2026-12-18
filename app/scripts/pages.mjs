@@ -29,10 +29,12 @@ let js = only('.js'),
   css = only('.css')
 for (const module of list.filter((f) => f.endsWith('.woff2')))
   css = css.replaceAll('/assets/' + module, data('assets/' + module))
-for (const file of ls(temp).filter((f) => f.endsWith('.webp')))
+for (const file of ['rijreflex.svg', 'rijles.webp']) {
+  assert(js.includes('/' + file))
   js = js.replaceAll('/' + file, data(file))
+}
 assert(!/url\((?!['"]?data:)/i.test(css))
-assert(!/\/[\w-]+\.webp|\.\/bestanden\/|\/api\/|type:["']password["']/.test(js))
+assert(!/\/[\w-]+\.(webp|svg)|\.\/bestanden\/|\/api\/|type:["']password["']/.test(js))
 const license = ls(join(temp, 'licenties'))
   .filter((f) => f.endsWith('.txt'))
   .sort()
@@ -57,7 +59,9 @@ html = html
     '<meta charset="UTF-8" />\n    <meta name="referrer" content="no-referrer" />\n    <meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:; font-src data:; form-action \'none\'; base-uri \'none\'" />',
   )
 assert(!/\/assets\/[^"') ]+\.(woff2|js|css)|src="\/|href="\/|project_id/.test(html))
-assert(html.includes('Start gratis proefles') && html.includes('data:image/webp'))
+assert(html.includes('Start gratis proefles'))
+assert.equal((html.match(/data:image\/webp;base64,/g) || []).length, 1)
+assert(html.includes(data('logo.svg')) && html.includes(data('rijreflex.svg')))
 if (origin) assert(html.includes(origin))
 mkdirSync(out, { recursive: true })
 write(join(out, 'index.html'), html)

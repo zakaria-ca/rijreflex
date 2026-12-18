@@ -1,39 +1,21 @@
 export function Logo() {
   return (
     <a className="logo" href="#home" aria-label="Rijreflex home">
-      <svg aria-hidden="true" viewBox="0 0 52 42">
-        <g fill="currentColor">
-          <path d="M5 8Q5 6 8 6H27L22 12H7Q4 12 5 8M0 19Q0 17 3 17H20L18 23H3Q0 23 0 19M6 30Q6 28 9 28H20L21 34H9Q6 34 6 30" />
-          <path
-            fillRule="evenodd"
-            d="M31 1a20 20 0 1 1 0 40 20 20 0 1 1 0-40M16 21a15 15 0 1 0 30 0 15 15 0 1 0-30 0"
-          />
-          <g transform="rotate(-16 31 21)">
-            <path d="M15 16Q31 12 47 16V21C37 21 34 27 34 37H28C28 27 25 21 15 21Z" />
-            <circle cx="31" cy="20" r="2" fill="white" />
-          </g>
-        </g>
-      </svg>
-      <span>rijreflex</span>
+      <img src="/rijreflex.svg" alt="Rijreflex" width="144" height="36" />
     </a>
   )
 }
 
-export function Collage() {
+export function DrivingPhoto() {
   return (
-    <div className="collage">
-      <div className="portrait">
-        <img
-          src="/rijles.webp"
-          alt="Een leerling en haar rijinstructeur in de lesauto"
-          fetchPriority="high"
-        />
-      </div>
-      <div className="strips">
-        <img src="/borden.webp" alt="Een stopbord en een bord voor de verplichte rijrichting" />
-        <img src="/kust.webp" alt="Een weg langs de kust, van bovenaf gezien" />
-      </div>
-    </div>
+    <img
+      className="drivingPhoto"
+      src="/rijles.webp"
+      alt="Een leerling achter het stuur met haar rijinstructeur naast haar"
+      width="1280"
+      height="854"
+      fetchPriority="high"
+    />
   )
 }
 

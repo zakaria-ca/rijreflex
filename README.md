@@ -42,4 +42,4 @@ De Worker gebruikt de identiteit van de Sites-gateway en de D1-binding **DB**. G
 
 Rijreflex is onafhankelijk van het CBR. Deze startcursus vult je rijopleiding aan. De oefenscore voorspelt geen examenuitslag. Bespreek de actuele regels met je instructeur. Oefen alleen buiten het verkeer.
 
-De foto's komen van [Antoni Shkraba](https://www.pexels.com/photo/7144214/), [Diana](https://www.pexels.com/photo/12274676/) en [Jess Loiterton](https://www.pexels.com/photo/4601063/) via [Pexels](https://www.pexels.com/license/). Zie de [licenties voor de software en lettertypen](app/public/licenties).
+De foto van de rijles is van [Antoni Shkraba](https://www.pexels.com/photo/7144214/) via [Pexels](https://www.pexels.com/license/). Zie de [licenties voor de software en lettertypen](app/public/licenties).
